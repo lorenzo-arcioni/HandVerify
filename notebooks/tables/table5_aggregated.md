@@ -2,29 +2,15 @@
 
 | loss | split | auc_mean | auc_std | eer_mean | eer_std |
 |---|---|---|---|---|---|
-| bce | iam_to_iam | — | — | — | — |
-| contrastive | iam_to_iam | — | — | — | — |
-| triplet | iam_to_iam | — | — | — | — |
-| bce | iam_to_rimes | — | — | — | — |
-| contrastive | iam_to_rimes | — | — | — | — |
-| triplet | iam_to_rimes | — | — | — | — |
-| bce | rimes_to_iam | — | — | — | — |
-| contrastive | rimes_to_iam | — | — | — | — |
-| triplet | rimes_to_iam | — | — | — | — |
-| bce | rimes_to_rimes | — | — | — | — |
-| contrastive | rimes_to_rimes | — | — | — | — |
-| triplet | rimes_to_rimes | — | — | — | — |
-
-### Combinazioni incomplete
-- **bce/iam_to_iam**: backbone mancanti -> efficientnet_b0, efficientnet_b1, mobilenet_v3_large, mobilenet_v3_small, resnet18, resnet34
-- **contrastive/iam_to_iam**: backbone mancanti -> efficientnet_b0, efficientnet_b1, mobilenet_v3_large, resnet34
-- **triplet/iam_to_iam**: backbone mancanti -> efficientnet_b0, efficientnet_b1, mobilenet_v3_large, mobilenet_v3_small, resnet18, resnet34
-- **bce/iam_to_rimes**: backbone mancanti -> efficientnet_b0, efficientnet_b1, mobilenet_v3_large, mobilenet_v3_small, resnet18, resnet34
-- **contrastive/iam_to_rimes**: backbone mancanti -> efficientnet_b0, efficientnet_b1, mobilenet_v3_large, resnet34
-- **triplet/iam_to_rimes**: backbone mancanti -> efficientnet_b0, efficientnet_b1, mobilenet_v3_large, mobilenet_v3_small, resnet18, resnet34
-- **bce/rimes_to_iam**: backbone mancanti -> efficientnet_b0, efficientnet_b1, mobilenet_v3_large, mobilenet_v3_small, resnet18, resnet34
-- **contrastive/rimes_to_iam**: backbone mancanti -> efficientnet_b0, efficientnet_b1, mobilenet_v3_large, resnet34
-- **triplet/rimes_to_iam**: backbone mancanti -> efficientnet_b0, efficientnet_b1, mobilenet_v3_large, mobilenet_v3_small, resnet18, resnet34
-- **bce/rimes_to_rimes**: backbone mancanti -> efficientnet_b0, efficientnet_b1, mobilenet_v3_large, mobilenet_v3_small, resnet18, resnet34
-- **contrastive/rimes_to_rimes**: backbone mancanti -> efficientnet_b0, efficientnet_b1, mobilenet_v3_large, resnet34
-- **triplet/rimes_to_rimes**: backbone mancanti -> efficientnet_b0, efficientnet_b1, mobilenet_v3_large, mobilenet_v3_small, resnet18, resnet34
+| bce | iam_to_iam | 0.854 | 0.070 | 21.4 | 8.3 |
+| contrastive | iam_to_iam | 0.978 | 0.006 | 7.5 | 1.4 |
+| triplet | iam_to_iam | 0.939 | 0.010 | 13.6 | 1.4 |
+| bce | iam_to_rimes | 0.643 | 0.137 | 39.5 | 10.1 |
+| contrastive | iam_to_rimes | 0.792 | 0.011 | 28.5 | 1.1 |
+| triplet | iam_to_rimes | 0.784 | 0.047 | 29.0 | 4.1 |
+| bce | rimes_to_iam | 0.699 | 0.083 | 33.8 | 8.4 |
+| contrastive | rimes_to_iam | 0.914 | 0.038 | 15.9 | 4.6 |
+| triplet | rimes_to_iam | 0.888 | 0.042 | 18.7 | 4.5 |
+| bce | rimes_to_rimes | 0.865 | 0.132 | 19.6 | 11.6 |
+| contrastive | rimes_to_rimes | 0.985 | 0.002 | 5.6 | 0.4 |
+| triplet | rimes_to_rimes | 0.981 | 0.003 | 6.4 | 0.5 |

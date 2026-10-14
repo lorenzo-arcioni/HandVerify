@@ -1,0 +1,1 @@
+cd C:\Users\enric\Documents\Sapienza PC\Biometrics\HandVerify\webcam-demo\demo
