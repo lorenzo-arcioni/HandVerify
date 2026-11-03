@@ -31,7 +31,7 @@ The project covers the full pipeline: preprocessing of the IAM/RIMES datasets, t
 
 ## How it works
 
-The system learns an **embedding space** in which handwriting images from the same author are close together and those from different authors are far apart, regardless of the written text. Images (grayscale, 448×448 by default) are passed through a CNN backbone (ResNet, EfficientNet, MobileNetV3, ...), and verification is performed by comparing the two embeddings via **cosine similarity** against a calibrated threshold (e.g. EER — Equal Error Rate).
+The system learns an **embedding space** in which handwriting images from the same author are close together and those from different authors are far apart, regardless of the written text. Images (grayscale, 448×448 by default) are passed through a CNN backbone (ResNet, EfficientNet, MobileNetV3), and verification is performed by comparing the two embeddings via **cosine similarity** against a calibrated threshold (e.g. EER — Equal Error Rate).
 
 Three training paradigms are supported, all built on the same data/model/trainer infrastructure in `src/`:
 
@@ -41,7 +41,7 @@ Three training paradigms are supported, all built on the same data/model/trainer
 | **Contrastive** | image pair | Contrastive loss (cosine-based) | L2-normalized embeddings |
 | **Triplet** | (anchor, positive, negative) | Triplet loss (cosine-based) | L2-normalized embeddings |
 
-For each paradigm, multiple backbones are available and interchangeable via a **model registry** (`src/models/registry.py`): ResNet18/34/50, EfficientNet-B0/B1/V2, MobileNetV3 Small/Large, DenseNet121, RegNetY-400MF.
+For each paradigm, multiple backbones are available and interchangeable via a **model registry** (`src/models/registry.py`): ResNet18/34/50, EfficientNet-B0/B1/V2, MobileNetV3 Small/Large. The framework also supports other architectures as well, but they are not included in the report.
 
 ## Repository structure
 
@@ -66,10 +66,46 @@ HandVerify/
 
 ### The `src/` package
 
-- **`src/data`** — `BaseWriterDataset` is the common abstract class: it organizes images by writer, generates **all** possible genuine pairs (same author) and a pool of impostor pairs (different authors), and resamples negatives every N epochs while maintaining a configurable `positive_ratio`. `SiameseDataset`, `ContrastiveDataset` and `TripletDataset` extend it for the three paradigms. `dataloader_factory.py` provides functions for train/val/test splits over *writers* (never over images, to avoid leakage), cross-dataset splits (train on one domain, val/test on another) and K-Fold.
-- **`src/models`** — `BaseSiameseNetwork`, `BaseContrastiveNetwork`, `BaseTripletNetwork` define the common architecture (encoder + MLP head with progressive BatchNorm/Dropout, optional freezing of the backbone's first layers). `get_model(name, model_type, ...)` instantiates any backbone × paradigm combination from the registry.
-- **`src/training`** — `BaseTrainer` handles the training/validation loop, early stopping, checkpoint saving (`_best.pth` / `_final.pth`) and comprehensive biometric evaluation at the end of training. `BCETrainer`, `ContrastiveTrainer`, `TripletTrainer` implement the paradigm-specific logic. Losses available in `losses.py`: `BCELoss`, `ContrastiveLoss`, `TripletLoss`, `CombinedLoss`.
-- **`src/evaluation`** — `compute_metrics()` computes ROC/AUC, **EER**, classification metrics at the EER threshold, operating points at fixed FAR (1% and 0.1%), **d-prime**/decidability, and statistics of the genuine/impostor score distributions.
+- **`src/data`**
+  - `BaseWriterDataset` is the abstract base class for pair-based datasets. Images are grouped by writer; it builds the **full pool** of genuine pairs (all `combinations` of images of the same writer) and of impostor pairs (images of different writers). At every resampling it draws the pairs used for that epoch:
+    - genuine pairs are capped by `max_genuine_pairs` (train only; `None` = use all) and re-drawn at every resampling;
+    - impostors are sampled so that `positive_ratio` holds with respect to the genuine pairs *actually used* in that epoch;
+    - `on_epoch_end()` triggers the resampling every `resample_negatives_every_n_epochs` epochs (`0` = disabled).
+  - `SiameseDataset` and `ContrastiveDataset` are thin subclasses returning `(img1, img2, label)`.
+  - `TripletDataset` is **standalone** (it does not call `BaseWriterDataset.__init__`): each sample is `(anchor, positive, negative)`, where `(anchor, positive)` is a genuine pair and the negative is a random image from another writer, resampled every N epochs. It also builds a fixed set of `validation_pairs` (all genuine pairs + sampled impostors, according to `positive_ratio`) used by the final evaluation.
+  - `transforms.py`: grayscale images; train = `RandomResizedCrop(scale=(0.9, 1.1))` + `RandomRotation(10)`, test = `Resize` + `ToTensor`. `get_train_transforms(aug=True)` adds optional light affine/ColorJitter/blur augmentation, but it is not currently enabled by the datasets.
+  - `dataloader_factory.py` splits **by writer** (never by image, to avoid leakage):
+    - `create_dataloaders`: train / val / test split of the writers of a single dataset (`val_size`, `test_size`);
+    - `create_cross_dataset_dataloaders`: the source writers are split into train / val (val is used for early stopping); **all** target writers form the test set;
+    - `create_kfold_dataloaders`: K-Fold over writers, train/val only (no separate test set: the validation fold plays that role);
+    - convenience wrappers for each paradigm (`create_siamese_*`, `create_contrastive_*`, `create_triplet_*`).
+    - `max_genuine_pairs` applies only to the train dataset; val/test always use all genuine pairs.
+
+- **`src/models`**
+  - Pretrained torchvision backbones, with the first conv adapted to grayscale by averaging the RGB filters (`utils.py`). Optionally the first `freeze_backbone_layers` blocks of the encoder are frozen, and their BatchNorm is kept in `eval()` during training.
+  - Three base classes with different heads:
+    - `BaseSiameseNetwork` (BCE): the two features are **concatenated** and fed to a 5-layer MLP with BatchNorm/Dropout ending in a `Sigmoid` → similarity probability;
+    - `BaseContrastiveNetwork` / `BaseTripletNetwork`: a projection head (1024 → 512 → 256 → `embedding_dim`, with BatchNorm/Dropout) whose output is **L2-normalized**.
+  - `get_model(name, model_type, ...)` instantiates a backbone from the registry. Available backbones differ per paradigm:
+    - BCE: ResNet18/34/50, EfficientNet-B0/B1/V2-S, MobileNetV3 Small/Large, DenseNet121, RegNetY-400MF;
+    - Contrastive: ResNet18/34/50, EfficientNet-B0/B1, MobileNetV3 Small/Large, DenseNet121;
+    - Triplet: as Contrastive, without DenseNet121.
+
+- **`src/training`**
+  - `BaseTrainer` implements the common loop: train epoch → validation loss → `ReduceLROnPlateau` → early stopping on validation loss (non-finite losses are skipped). It saves the best checkpoint (`_best.pth`), **reloads it** at the end of training, and runs the final comprehensive evaluation on the held-out `test_dataset` if given (otherwise on the validation set, with a warning about selection bias). It then saves `_final.pth`, the history CSV and the final metrics CSV. It also supports optional mixed precision (`use_amp`) and clamps activations to ±1e4 via forward hooks for numerical stability.
+  - `BCETrainer`, `ContrastiveTrainer`, `TripletTrainer` implement the paradigm-specific epoch/validation logic and `train_kfold`. All use AdamW (`lr=5e-5` for models with >15M parameters, otherwise `1e-4`; `weight_decay=1e-4`).
+  - Losses (`losses.py`): `BCELoss`; `ContrastiveLoss` and `TripletLoss`, both based on cosine distance (`1 - cos_sim`); `CombinedLoss` (BCE + contrastive) is defined but not used by the trainers.
+  - Scores at evaluation time: BCE output probability for BCE models, cosine similarity between embeddings for contrastive/triplet. In both cases higher = more genuine.
+
+- **`src/evaluation`**
+  - `compute_metrics()` computes ROC/AUC, **EER** and its threshold, accuracy/precision/recall/F1 **at the EER threshold**, FRR/GAR at fixed FAR targets (**1% and 0.1%**, when reachable), **d-prime**/decidability, and the statistics (mean/std) of the genuine/impostor score distributions, plus the raw ROC curves and score arrays. `print_results()` prints a formatted report.
+
+- **`src/interpretability`**
+  - `gradcam.py`: pairwise **Grad-CAM** (signed maps, one per image of the pair) with respect to the verification score; works with all three paradigms (`bce`, `contrastive`, `triplet`) and finds the last `Conv2d` of the encoder automatically. `overlay_cam_on_image` draws red (supports similarity) / blue (lowers it) overlays.
+  - `occlusion.py`: sliding-window **occlusion maps**, **deletion/insertion curves** (with AUC and a random baseline) to quantitatively validate importance maps, and statistics such as positive-mass concentration and mass on ink pixels.
+
+- **`src/utils`**
+  - Helpers: `set_seed`, `get_device`, `count_parameters`, `print_model_info`, `load_checkpoint`/`save_checkpoint`, etc.
 
 ## Installation
 
@@ -104,17 +140,17 @@ Public datasets used for the experiments (links in [`dataset-links.txt`](dataset
 - **[RIMES](https://www.kaggle.com/datasets/chaimaourgani/handwritten2text-training-dataset)**
 - **[CEDAR](https://www.kaggle.com/datasets/shreelakshmigp/cedardataset)** (signatures, for additional experiments)
 
-Preprocessing (Otsu binarization, removal of borders/guide lines, tight-crop via axial projections, resize to 448×448, plus line batching for RIMES) is documented step by step in the notebooks `IAM_Preprocessing_Step_by_Step.ipynb` and `RIMES_Preprocessing_Step_by_Step.ipynb`, and executed in bulk in `Datasets Preprocessing.ipynb`.
+Preprocessing (Otsu binarization, removal of borders/guide lines, tight-crop via axial projections, resize to 448×448, plus line batching for RIMES) is documented step by step in the notebook `Datasets Preprocessing.ipynb`.
 
 ## Webcam demo
 
-`webcam-demo/demo/` contains a live demo based on the **ResNet18 + Contrastive** model trained on IAM: you frame two handwriting samples with the webcam and the system tells you whether they belong to the same person (score = cosine similarity between embeddings).
+`webcam-demo/demo/` contains a live demo based on the **ResNet18 + Contrastive** model trained on IAM + RIMES mixed: you frame two handwriting samples with the webcam and the system tells you whether they belong to the same person (score = cosine similarity between embeddings).
 
 ### Hardware rig
 
 <img src="./webcam-demo/demo.png" width="50%" style="display: block; margin: auto;"/>
 
-The demo runs on a small wooden copy-stand built specifically to reproduce IAM-like acquisition conditions (flat page, uniform lighting, fixed distance) as closely as possible:
+The demo runs on a small metal/wooden copy-stand built specifically to reproduce IAM-like acquisition conditions (flat page, uniform lighting, fixed distance) as closely as possible:
 
 - **Frame height: 30 cm** — overall height of the wooden stand, measured from the base to the top crossbar where the camera is mounted.
 - **Page-to-webcam distance: 20 cm** — vertical distance between the sheet of paper and the webcam lens; the stack of books under the sheet is used to fine-tune this distance and keep the page in focus.
@@ -134,8 +170,8 @@ This fixed, top-down, distance-and-angle-controlled setup is what keeps the webc
 ```bash
 cd webcam-demo/demo
 QT_PLUGIN_PATH="" LD_LIBRARY_PATH="" uv run python webcam_demo.py \
-    --camera 4 \
-    --checkpoint ../../results/demo/resnet18_contrastive_mixed_iam_rimes_stratified_best.pth \
+    --camera 2 \
+    --checkpoint ../../results2/demo/resnet18_contrastive_mixed_iam_rimes_stratified_best.pth \
     --threshold eer
 ```
 
@@ -180,20 +216,6 @@ history, metrics = trainer.train(train_loader, val_loader, val_dataset=val_ds,
 
 For **cross-dataset** training (train on one domain, val/test on another) use `create_cross_dataset_dataloaders` / `create_*_cross_dataset_dataloaders`; for K-Fold cross-validation, `create_kfold_dataloaders` / `create_*_kfold_dataloaders`.
 
-The notebook `notebooks/train_configurable_loss.ipynb` documents the training of the final model used in the demo — **ResNet18** on **combined IAM + RIMES** — with a selectable loss via `CONFIG['loss_type']` — and includes two important safeguards:
-
-- `writer_id`s are prefixed with the source dataset (`iam__042`, `rimes__042`) so a genuine pair can never accidentally mix two different datasets;
-- the impostor pair pool is explicitly **stratified** (IAM-IAM / RIMES-RIMES / cross-dataset) to avoid bias towards one domain.
-
-Each run saves to `results/<experiment>/`:
-
-```
-<model_name>_best.pth               # checkpoint with the best validation loss
-<model_name>_final.pth              # checkpoint from the last epoch
-<model_name>_history.csv            # train/val loss per epoch
-<model_name>_final_metrics.csv      # full verification metrics on the val/test set
-```
-
 ## Evaluation and metrics
 
 `src/evaluation/metrics.py::compute_metrics()` computes, from the genuine/impostor score distributions:
@@ -227,15 +249,13 @@ The pattern that emerges across all experiments: **same-dataset performance is g
 
 | Notebook | Content |
 |---|---|
-| `Datasets Preprocessing.ipynb` | Full preprocessing pipeline for IAM and RIMES (Otsu, tight-crop, resize) |
-| `IAM_Preprocessing_Step_by_Step.ipynb` | IAM preprocessing explained step by step, with intermediate visualizations |
-| `RIMES_Preprocessing_Step_by_Step.ipynb` | Same for RIMES, including text-line batching |
+| `Datasets Preprocessing.ipynb` | Full preprocessing pipeline for IAM and RIMES (Otsu, tight-crop, resize, etc) |
 | `Processed Dataset EDA.ipynb` | Exploratory data analysis of the datasets after preprocessing |
 | `Dimensionality Analysis.ipynb` | Analysis of the dimensionality/quality of the learned embeddings |
-| `train_configurable_loss.ipynb` | Training of the final model (ResNet18, mixed IAM+RIMES, configurable loss) |
-| `Results Analysis.ipynb` / `biometric_results_analysis_v3.ipynb` | Table extraction and full statistical analysis of results (72 configurations) |
+| `biometric_results_analysis_v3.ipynb` | Table extraction and full statistical analysis of results (72 configurations) |
 | `failure_cases_extraction.ipynb` | Extraction of the worst failure cases for qualitative debugging |
-| `final_validation_best_model.ipynb` | Validation of the best model on a new dataset (template to be configured) |
+| `gradcam.ipynb` | Grad-CAM analysis of the backbones |
+| `gradcam_compare.ipynb` | Comparison of Grad-CAM across backbones |
 
 ## Training notebooks on Kaggle
 
@@ -243,11 +263,11 @@ The actual (GPU) training experiments were run on Kaggle, in several versions by
 
 | Kaggle notebook | Description |
 |---|---|
-| [Handwriting Verification with BCE Loss](https://www.kaggle.com/code/lorenzoarcioni/handwriting-verification-with-bce-loss) | Training and evaluation of the backbones with the **BCE / Siamese** paradigm |
+| [Handwriting Verification with BCE Loss](https://www.kaggle.com/code/laviniavirgili/handwriting-verification-with-bce-loss) | Training and evaluation of the backbones with the **BCE / Siamese** paradigm |
 | [Handwriting Verification with Contrastive Loss](https://www.kaggle.com/code/lorenzoarcioni/handwriting-verification-with-contrastive-loss) | Training and evaluation of the backbones with **Contrastive Loss** |
 | [Handwriting Verification with Triplet Loss](https://www.kaggle.com/code/lorenzoarcioni/handwriting-verification-with-triplet-loss) | Training and evaluation of the backbones with **Triplet Loss** |
 | [Final Train for Demo — HandVerify](https://www.kaggle.com/code/lorenzoarcioni/final-train-for-demo-handverify) | Training of the final model used in the webcam demo (ResNet18 Contrastive, mixed and stratified IAM+RIMES) |
-| [Handwriting: Best Model Final Validation](https://www.kaggle.com/code/lorenzoarcioni/handwriting-best-model-final-validation) | Exhaustive validation of the best model on a complete held-out dataset (all genuine + impostor pairs) |
+| [Handwriting: Best Model Final Validation](https://www.kaggle.com/code/lorenzoarcioni/handwriting-best-model-final-validation) | Exhaustive validation of the best model on a complete held-out dataset (all genuine + impostor pairs). **We have removed this analysis because of the new dataset-preprocessing used for the experiments.** |
 
 ## Authors
 
