@@ -1,0 +1,3 @@
+img1_path,img2_path,label,score,threshold,margin_from_threshold,error_type
+/home/lorenzo/Documenti/GitHub/HandVerify/datasets/processed-handwritten/rimes_processed/eval2011-99/batch_641.png,/home/lorenzo/Documenti/GitHub/HandVerify/datasets/processed-handwritten/rimes_processed/train2011-653/batch_7796.png,impostor,0.9990859031677246,0.8929120302200317,0.1061738729476928,false_accept
+/home/lorenzo/Documenti/GitHub/HandVerify/datasets/processed-handwritten/rimes_processed/train2011-1227/batch_2187.png,/home/lorenzo/Documenti/GitHub/HandVerify/datasets/processed-handwritten/rimes_processed/train2011-683/batch_8024.png,impostor,0.9975722432136536,0.8929120302200317,0.1046602129936218,false_accept
