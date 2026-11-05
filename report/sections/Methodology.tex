@@ -376,63 +376,86 @@ is satisfied, the contribution to the loss becomes zero, meaning that the triple
 
 \subsubsection{Dynamic Negative Sampling}
 
+
 Class imbalance poses a significant challenge in writer verification \cite{he2009imbalanced}.
 Given $W$ writers with $N_w$ samples each, the number of genuine pairs scales as
 $O(W \cdot N_w^2)$ while impostor pairs scale as $O(W^2 \cdot N_w^2)$, creating severe
-imbalance with impostor pairs vastly outnumbering genuine pairs.
+imbalance with impostor pairs vastly outnumbering genuine pairs. Moreover, even the
+genuine pool is typically much larger than what a single epoch needs.
 
-We address this through epoch-wise dynamic negative resampling, a random undersampling
-strategy applied to the majority class \cite{he2009imbalanced}. All genuine pairs are
-preserved (being the minority class), while impostor pairs are randomly resampled each
-epoch to maintain a target positive ratio. This strategy exposes the model to diverse
-negative examples across epochs while maintaining balanced training signals:
+We address both issues through epoch-wise dynamic resampling of the training pairs, a
+random subsampling strategy \cite{he2009imbalanced} applied to both classes. The full
+pools of genuine pairs (all pairs of images from the same writer) and impostor pairs
+(all pairs of images from different writers) are built once. At every epoch, at most
+$G_{\max}$ genuine pairs are drawn uniformly without replacement\footnote{ Sampling is independently 
+repeated at each epoch, allowing pairs to reappear across epochs while avoiding 
+duplicates within the same epoch.} from the genuine pool
+(all of them if the pool is smaller than $G_{\max}$), and a number of impostor pairs
+that matches the target positive ratio $r$ with respect to the genuine pairs actually
+used in that epoch is drawn from the impostor pool. Both classes are therefore redrawn
+at each epoch, exposing the model to diverse genuine and impostor examples while
+maintaining a balanced training signal:
 
 \begin{algorithm}[H]
-\caption{Dynamic Negative Sampling Strategy}
+\caption{Dynamic Pair Resampling}
 \begin{algorithmic}[1]
-\State Generate all genuine pairs $\mathcal{P}_{\text{genuine}}$ from same-writer samples
-\State Generate complete pool of impostor pairs $\mathcal{P}_{\text{impostor}}$
-\State Compute required impostor count: $N_{\text{imp}} = \lfloor N_{\text{gen}} \cdot (1-r)/r \rfloor$
+\State Generate pool of genuine pairs $\mathcal{P}_{\text{genuine}}$ from same-writer samples
+\State Generate pool of impostor pairs $\mathcal{P}_{\text{impostor}}$ from different-writer samples
+\State $N_{\text{gen}} = \min(|\mathcal{P}_{\text{genuine}}|, G_{\max})$
+\State $N_{\text{imp}} = \min\big(|\mathcal{P}_{\text{impostor}}|, \lfloor N_{\text{gen}} \cdot (1-r)/r \rfloor\big)$
 \For{epoch $e = 1$ to $E$}
-    \State Sample $\mathcal{P}_{\text{impostor}}^{(e)} \subset \mathcal{P}_{\text{impostor}}$ with $|\mathcal{P}_{\text{impostor}}^{(e)}| = N_{\text{imp}}$
-    \State $\mathcal{D}^{(e)} = \mathcal{P}_{\text{genuine}} \cup \mathcal{P}_{\text{impostor}}^{(e)}$
+    \State Sample $\mathcal{P}_{\text{genuine}}^{(e)} \subseteq \mathcal{P}_{\text{genuine}}$ with $|\mathcal{P}_{\text{genuine}}^{(e)}| = N_{\text{gen}}$
+    \State Sample $\mathcal{P}_{\text{impostor}}^{(e)} \subseteq \mathcal{P}_{\text{impostor}}$ with $|\mathcal{P}_{\text{impostor}}^{(e)}| = N_{\text{imp}}$
+    \State $\mathcal{D}^{(e)} = \mathcal{P}_{\text{genuine}}^{(e)} \cup \mathcal{P}_{\text{impostor}}^{(e)}$
     \State Shuffle $\mathcal{D}^{(e)}$
     \State Train on $\mathcal{D}^{(e)}$
 \EndFor
 \end{algorithmic}
 \end{algorithm}
 
-where $r$ is the target positive ratio (set to 0.5 for balanced training).
+where $r$ is the target positive ratio (set to 0.5 for balanced training) and
+$G_{\max}$ is the per-epoch cap on genuine pairs. % TODO: specify the value used in the sweep
+
+For Triplet Loss, the genuine pairs sampled at each epoch provide the anchor--positive
+pairs, and for each of them one negative image is drawn uniformly from the images of all
+other writers; the ratio $r$ therefore does not apply. Validation and test sets are not
+resampled: they contain all available genuine pairs (no cap) and a set of impostor pairs
+drawn once at construction to match $r$, and remain fixed throughout each experiment.
 
 \subsubsection{Selective Layer Freezing}
 
-To prevent overfitting on limited handwriting data while maintaining transfer learning benefits, 
-we implement selective layer freezing in the backbone encoder. The first $L_f$ convolutional 
-layers remain frozen with gradients disabled, preserving generic low-level features learned from ImageNet, 
-while deeper layers undergo fine-tuning for task-specific adaptation:
+To prevent overfitting on limited handwriting data while maintaining transfer learning benefits,
+we implement selective layer freezing in the backbone encoder. The first $L_f$ top-level blocks
+of the backbone feature extractor remain frozen with gradients disabled, preserving generic
+low-level features learned from ImageNet, while deeper blocks undergo fine-tuning for
+task-specific adaptation:
 
 \begin{equation}
 \theta = \{\theta_{\text{frozen}}, \theta_{\text{trainable}}\}, \quad \text{where} \quad \frac{\partial \mathcal{L}}{\partial \theta_{\text{frozen}}} = 0
 \end{equation}
 
-We freeze $L_f = 3$ initial layers for all backbone architectures trained, striking a balance between preserving pretrained knowledge and allowing 
-domain adaptation.
+We freeze $L_f = 3$ blocks for all backbone architectures: the stem, \texttt{layer1} and
+\texttt{layer2} for ResNet, and the first three entries of the \texttt{features} module for
+EfficientNet and MobileNetV3. Since the granularity of a ``block'' differs across
+architectures, the fraction of frozen parameters varies accordingly (e.g., 0.1\% of the
+encoder parameters for MobileNetV3-Large). The BatchNorm layers inside frozen blocks are
+kept in evaluation mode during training, so that their running statistics are not updated
+either. The projection and decision heads are always trained from scratch.
 
 \subsubsection{Regularization Techniques}
 
 To prevent overfitting, we employ a comprehensive regularization strategy:
 
 \begin{itemize}
-\item \textbf{Graduated Dropout:} Starting from a base rate of $0.2$, dropout is scaled by a per-layer factor (1.0, 1.0, 0.9, 0.8, 0.6) so that deeper layers retain more expressiveness. This yields rates of $\{0.20,0.20,0.18,0.16,0.12\}$ for the five-layer BCE decision head and $\{0.20,0.20,0.16\}$ for the three-layer contrastive/triplet projection head.
+\item \textbf{Graduated Dropout:} Starting from a base rate of $0.2$, dropout is scaled by a per-layer factor so that deeper layers retain more expressiveness. The factors are $(1.0, 1.0, 0.9, 0.8, 0.6)$ for the five-layer BCE decision head, yielding rates $\{0.20,0.20,0.18,0.16,0.12\}$, and $(1.0, 1.0, 0.8)$ for the three-layer contrastive/triplet projection head, yielding $\{0.20,0.20,0.16\}$.
 \item \textbf{Weight Decay:} Decoupled weight decay (as implemented by AdamW) with coefficient $\lambda = 10^{-4}$ applied to all trainable parameters prevents weight magnitude explosion.
-\item \textbf{Batch Normalization:} Applied after each linear transformation to stabilize training dynamics and provide implicit regularization through mini-batch statistics.
-
-\item \textbf{Data Augmentation:} Training images undergo random transformations including rotation ($\pm15°$) and random resized crops (90-110\% of original size) to simulate natural writing variations while preserving character structure.
+\item \textbf{Batch Normalization:} Applied after each linear transformation in the heads to stabilize training dynamics and provide implicit regularization through mini-batch statistics.
+\item \textbf{Data Augmentation:} Training images undergo random resized crops (area scale 0.9--1.1, with the default torchvision aspect-ratio range) and random rotations ($\pm10^{\circ}$) to simulate natural writing variations while preserving character structure. No augmentation is applied at validation and test time, where images are only resized.
 \end{itemize}
 
 \subsection{Optimization}
 
-We employ the AdamW\cite{loshchilov2019adamw} optimizer with hyperparameters adapted to model capacity:
+We employ the AdamW \cite{loshchilov2019adamw} optimizer with a learning rate adapted to model capacity:
 
 \begin{equation}
 \text{lr} = \begin{cases}
@@ -441,6 +464,13 @@ We employ the AdamW\cite{loshchilov2019adamw} optimizer with hyperparameters ada
 \end{cases}
 \end{equation}
 
-where $|\theta|$ denotes the total number of trainable parameters. Additional optimizer parameters are set to $\beta_1 = 0.9$, $\beta_2 = 0.999$, $\epsilon = 10^{-8}$, and weight decay $\lambda = 10^{-4}$.
+where $|\theta|$ denotes the total number of model parameters, including frozen backbone
+layers and the head. Additional optimizer parameters are set to $\beta_1 = 0.9$,
+$\beta_2 = 0.999$, $\epsilon = 10^{-8}$, and weight decay $\lambda = 10^{-4}$.
 
-Learning rate scheduling employs ReduceLROnPlateau with factor 0.5 and patience 2 epochs, monitoring validation loss for dynamic adaptation. Early stopping with patience 5 epochs prevents overfitting while allowing sufficient convergence time, terminating training when validation loss fails to improve for the patience period.
+Learning rate scheduling employs ReduceLROnPlateau with factor 0.5 and patience 2 epochs,
+monitoring validation loss for dynamic adaptation. Early stopping with patience 4 epochs
+% TODO: the notebook uses patience=4 and epochs=30; align with Table A1
+prevents overfitting while allowing sufficient convergence time, terminating training when
+validation loss fails to improve for the patience period. The checkpoint with the lowest
+validation loss is restored before the final evaluation on the held-out test set.

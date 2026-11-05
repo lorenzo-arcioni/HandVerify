@@ -5,9 +5,9 @@
 
 \subsection{Datasets}
 
-We evaluate our framework on two standard handwriting verification datasets. Due to the modular design, the framework supports any dataset organized with writer subdirectories containing handwriting samples. For this study, we use datasets with varying numbers of writers and samples per writer to assess generalization across different data scales.
+We evaluate our framework on two standard handwriting datasets, IAM and RIMES. Due to the modular design, the framework supports any dataset organized with writer subdirectories containing handwriting samples. For this study, we use datasets with varying numbers of writers and samples per writer to assess generalization across different data scales.
 
-Images are preprocessed to grayscale and resized to 448×448 pixels, balancing computational efficiency with fine detail preservation. This resolution is sufficient to capture stroke characteristics while remaining manageable for modern GPUs.
+All images are converted to single-channel format and resized to 448$\times$448 pixels, balancing computational efficiency with fine detail preservation. This resolution is sufficient to capture stroke characteristics while remaining manageable for modern GPUs. Note that the two datasets differ in the type of single-channel image they provide: IAM images are stored \emph{binarized}, whereas RIMES images are stored in \emph{grayscale} (see below).
 
 \subsection{Data Preprocessing}
 
@@ -21,21 +21,29 @@ image itself, which is the one resized and saved.
 \textbf{IAM.} The handwritten region is extracted from each form by detecting the pre-printed
 guide lines (with a fixed-region fallback), then cleaned, tightly cropped, and resized to
 a square. Each form yields the full image plus four patches from a $2\times2$ grid, for up to five
-images per form.
+images per form. The 1539 forms of the dataset yield 7674 images.
 
 \textbf{RIMES.} Text lines are cropped, resized to a common height, concatenated per writer into a
-strip, cut into 448-pixel segments, and stacked in groups of 5 to form $448\times448$ batches.
-Batches of the same writer are further combined into $2\times2$ mosaics.
+strip, cut into 448-pixel segments, and stacked in groups of 5 to form $448\times448$
+\emph{batches}. Batches of the same writer are further combined into $2\times2$
+\emph{mosaics}. Both batches and mosaics are retained as separate images of the writer, for a total of
+10{,}068 batches and 3{,}108 mosaics (13{,}176 images).
 
 Images with too little ink are discarded. All formulations, parameter values, and
 fallback conditions are given in Appendix~\ref{app:preprocessing}. These choices are designed
 around the final dataset, in particular to avoid having too few positive/negative pairs or
-triplets, which could make training more difficult.
+triplets, which could make training more difficult. By construction, every writer in the
+resulting datasets has at least two images, so each writer contributes to the genuine pairs.
+
+The two datasets also differ in ink density: the median fraction of non-white pixels is
+6.5\% for IAM and 13.4\% for RIMES. Together with the binarized-versus-grayscale difference
+noted above, this constitutes a domain gap that is relevant for the cross-dataset pairings
+described in Section~\ref{subsubsec:dataset-pairings}.
 
 \subsection{Dataset Statistics Analysis}
 \label{subsec:dataset-stats}
 
-After preprocessing, we analyze the distribution of images per author across the two resulting datasets, as this directly informs downstream design choices such as batching strategy and writer-level splitting. Table~\ref{tab:dataset-stats} summarizes the key statistics computed on the preprocessed IAM and RIMES datasets.
+After preprocessing, we analyze the distribution of images per author across the two resulting datasets, as this directly informs downstream design choices such as batching strategy and writer-level splitting. Table~\ref{tab:dataset-stats} summarizes the key statistics computed on the preprocessed IAM and RIMES datasets. For IAM, images are the full crops and patches; for RIMES, they are the batches and mosaics.
 
 \begin{table}[h]
 \centering
@@ -45,15 +53,18 @@ After preprocessing, we analyze the distribution of images per author across the
 \toprule
 \textbf{Dataset} & \textbf{Authors} & \textbf{Tot. Images} & \textbf{Mean/Author} & \textbf{Median/Author} & \textbf{Std/Author} & \textbf{Min/Max} \\
 \midrule
-IAM   & 657  & 1539 & 2.34 & 1.0 & 3.03 & 1 / 59 \\
-RIMES & 1500 & 5046 & 3.36 & 3.0 & 1.27 & 1 / 10 \\
+IAM   & 657  & 7674  & 11.68 & 5.0 & 15.10 & 4 / 294 \\
+RIMES & 1600 & 13176 & 8.24  & 8.0 & 3.76  & 2 / 32 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-IAM comprises 657 authors contributing a total of 1539 processed images, with a mean of 2.34 images per author but a median of only 1.0, indicating a strongly right-skewed distribution; this is confirmed by the high standard deviation (3.03) relative to the mean, and by the presence of an extreme outlier author with 59 images, more than an order of magnitude above the median. RIMES, in contrast, comprises 1500 authors and 5046 total processed images (batches), with mean and median again fairly close (3.36 and 3.0 respectively) and a moderate standard deviation (1.27), with a maximum of 10 images per author. The corresponding per-author histograms and boxplot comparison, which visually confirm this asymmetry (IAM dominated by a large spike at 1--2 images per author with a long sparse tail, RIMES broader and more centrally distributed), are reported in Appendix~\ref{app:dataset-stats-figures}.
+IAM comprises 657 authors contributing a total of 7674 processed images, with a mean of 11.68 images per author but a median of only 5.0, indicating a strongly right-skewed distribution; this is confirmed by the high standard deviation (15.10) relative to the mean, and by the presence of an extreme outlier author with 294 images, nearly sixty times the median. Since each form yields up to five images, the median author corresponds to a single form. RIMES, in contrast, comprises 1600 authors and 13176 processed images (batches and mosaics), with mean and median close to each other (8.24 and 8.0 respectively) and a moderate standard deviation (3.76), with a range of 2 to 32 images per author. The corresponding per-author histograms and boxplot comparison, which visually confirm this asymmetry (IAM concentrated at 5 images per author with a long sparse tail, RIMES broader and more centrally distributed), are reported in Appendix~\ref{app:dataset-stats-figures}.
 
-This asymmetry has practical implications for the training pipeline: since IAM images already correspond to full, variable-length handwritten samples (one 448×448 image per crop), no further batching is applied, and the heavy-tailed per-author distribution is instead handled through a writer-level (rather than image-level) train/validation/test split, preventing data leakage across sets. For RIMES, the "images" counted here correspond to the stacked 448×448 batches produced by the line-grouping procedure (Appendix~\ref{app:preprocessing}); the broader spread around 3 batches per author, compared to IAM, reflects the larger and more variable number of lines each RIMES writer contributed, combined with the fixed batch size $N_{\text{batch}}=5$.
+This asymmetry has practical implications for the training pipeline: the heavy-tailed per-author distribution of IAM is handled through a writer-level (rather than image-level) train/validation/test split, preventing data leakage across sets. For RIMES, the images counted here are the stacked 448$\times$448 batches produced by the line-grouping procedure (Appendix~\ref{app:preprocessing}) together with the mosaics built from them; the spread around 8 images per author reflects the number of lines each RIMES writer contributed, combined with the fixed batch size $N_{\text{batch}}=5$ and the grouping of batches into mosaics.
+
+\paragraph{Content overlap within genuine pairs.}
+Genuine pairs are formed by any two images of the same writer. For IAM, where the median writer contributes a single form, all genuine pairs of such a writer are therefore formed by the full crop and/or patches of the \emph{same form}, which share the same text and acquisition conditions. Similarly, in RIMES each mosaic is built from the batches of the same writer, so a batch--mosaic pair may share part of its handwritten content. The task evaluated here thus includes a substantial share of same-document positive pairs, and absolute performance, in particular in the within-dataset IAM setting, may be optimistic with respect to scenarios where genuine samples come from different documents. We stress that this concerns only the composition of genuine pairs within a writer: the writer-disjoint splits described below guarantee that no writer, and hence no document, is shared between training and evaluation sets.
 
 \subsection{Experimental Protocol}
 
@@ -73,13 +84,15 @@ $=0.1$, used for model selection / early-stopping monitoring), and
 final comprehensive evaluation), with a fixed random seed of 42.
 
 For the two \textbf{cross-dataset} pairings (IAM$\to$RIMES,
-RIMES$\to$IAM), the model is trained on the \emph{entire} source
-dataset (all of its writers), while the target dataset is itself split
-writer-disjointly into a 10\% validation subset (monitoring/early
-stopping) and a 90\% test subset, the latter used for the final
-evaluation reported throughout this paper. This setting assesses the
-ability of a model trained on one handwriting dataset to generalize to
-a different handwriting domain and data-collection protocol.
+RIMES$\to$IAM), the \emph{source} dataset is split writer-disjointly into
+90\% training and 10\% validation (used for model selection and early
+stopping), with the same fixed seed. The \emph{entire} target dataset
+(all of its writers) is used as the test set, and is never seen during
+training or model selection. Consequently, in this setting the validation
+set belongs to the source domain, and the reported results measure the
+ability of a model trained on one handwriting dataset to generalize,
+without any adaptation, to a different handwriting domain and
+data-collection protocol.
 
 Exact writer and pair counts per split are given in
 Table~\ref{tab:protocol} (Section~\ref{sec:protocol}); these counts are
@@ -87,19 +100,20 @@ confirmed identical across all backbone/loss combinations within a
 given split, since the writer-level split depends only on the fixed
 random seed and dataset identity, not on backbone or loss.
 
-For all training configurations, negative samples are resampled every epoch, since the number of possible negative pairs is substantially larger than the number of positive pairs. Resampling therefore allows the model to observe a wider variety of negative examples throughout training, rather than repeatedly using the same subset of negative pairs.
+\paragraph{Pair sampling.}
+In the training set, each epoch uses at most 2{,}000 genuine pairs, drawn at random from the pool of all genuine pairs of the training writers (e.g., 91{,}577 pairs for the IAM$\to$IAM training split), together with an equal number of impostor pairs (positive ratio 0.5). For the Triplet loss, each sampled genuine pair provides the anchor and the positive, and the negative is a random image of a different writer. Both the genuine and the negative samples are redrawn at the end of every epoch. Resampling the negatives is particularly important, since the number of possible negative pairs is substantially larger than the number of positive pairs: it allows the model to observe a wider variety of negative examples throughout training, rather than repeatedly using the same subset of negative pairs.
 
 This choice is also motivated by the intended real-world application: in forensic handwriting and signature examination, cases are not submitted to an examiner at random, but precisely because the authenticity of a signature or document is already in question---an instance of what is known in the forensic statistics literature as an \emph{ascertainment} (or \emph{selection}) bias effect on casework composition \cite{rosenblum2024incorrect}\footnote{The cited work discusses this effect in the context of firearms examiner casework; we adopt it here as a conceptually analogous argument, as no equivalent study (at the best of our knowledge) specifically quantifying casework composition exists for forensic handwriting/signature examination.}. As a result, the population of samples an examiner actually evaluates is skewed toward disputed, and often forged, material relative to the general population of signatures. Exposing the model to a wide and varied set of negative examples during training is therefore consistent with this real-world prior: a system intended to support forgery detection should be robust across a broad range of negative (forged) cases, rather than a narrow, fixed subset.
 
-No resampling is applied to the validation or test sets, which remain fixed throughout each experiment. Each model is trained from scratch for every architecture/loss/dataset-pairing combination, with early stopping monitored using the corresponding validation set.
+No resampling and no cap are applied to the validation and test sets, which remain fixed throughout each experiment: they contain \emph{all} genuine pairs of their writers, together with an equal number of randomly sampled impostor pairs. Each model is initialized from ImageNet-pretrained weights (with the first convolution adapted to single-channel input by averaging the RGB filters) and fine-tuned for every architecture/loss/dataset-pairing combination, with early stopping monitored using the corresponding validation set.
 
 \subsubsection{Hyperparameters}
 
 All 72 configurations of the main sweep share a single uniform
 hyperparameter configuration: batch size 16, 3 frozen backbone encoder
-layers, dropout 0.2, and margins 1.0 (Contrastive) / 0.5 (Triplet), matching
+blocks, dropout 0.2, at most 2{,}000 genuine pairs per training epoch, and margins 1.0 (Contrastive) / 0.5 (Triplet), matching
 the values introduced in Section~\ref{sec:methodology}.
 A complete list of representative hyperparameters, including values not
 otherwise discussed in the main text (maximum epochs, embedding
-dimension, data-loading workers, etc), is given in
+dimension, optimizer and learning-rate schedule, data augmentation, data-loading workers, etc), is given in
 Appendix~\ref{app:hyperparams}.

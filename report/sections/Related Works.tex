@@ -78,10 +78,18 @@ the controlled backbone sweep reported here.
 \subsection{Evaluation of Biometric Verification}
 As a biometric authentication task, writer verification must be evaluated with
 detection-oriented metrics rather than plain accuracy. The Equal Error Rate
-(EER), the operating point at which the False Acceptance Rate equals the False
-Rejection Rate, provides a single-number, threshold-independent summary, while
-the ROC curve and its area (AUC) characterise performance across all
-thresholds; decidability ($d'$) quantifies the separation between the genuine
-and impostor score distributions~\cite{mansfield2002}. We adopt this protocol
-throughout and additionally report operation at fixed low-FAR points, the
-regime relevant to deployed systems and not captured by the EER alone.
+(EER), the operating point at which the False Acceptance Rate (FAR) equals the
+False Rejection Rate (FRR), provides a single-number, threshold-independent
+summary, while the ROC curve and its area (AUC) characterise performance across
+all thresholds; the DET curve, which plots FRR against FAR on logarithmic axes,
+expands the low-error region and makes differences at strict operating points
+easier to inspect. Decidability ($d'$) quantifies the separation between the
+genuine and impostor score distributions~\cite{mansfield2002}, and is used here
+only as a descriptive index, since the observed score distributions are not
+Gaussian. We adopt this protocol throughout and additionally report the Genuine
+Acceptance Rate ($\mathrm{GAR}=1-\mathrm{FRR}$) at fixed low-FAR points, the
+regime relevant to deployed systems and not captured by the EER alone. Because
+raw scores are not comparable across objectives (sigmoid probabilities versus
+cosine similarities), comparisons between losses rely on rank-based metrics, and
+the consistency of their differences is assessed with paired Wilcoxon
+signed-rank tests.
