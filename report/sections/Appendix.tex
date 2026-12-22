@@ -51,12 +51,20 @@ y_1 = \min\{i : S_{\text{row}}(i) > \tau_{\text{row}}\}, \quad y_2 = \max\{i : S
 \begin{equation}
 x_1 = \min\{j : S_{\text{col}}(j) > \tau_{\text{col}}\}, \quad x_2 = \max\{j : S_{\text{col}}(j) > \tau_{\text{col}}\}
 \end{equation}
-If no row or no column exceeds its threshold, the image is discarded. A 3-pixel internal trim,
-applied only along the row axis, removes residual guide lines:
-$y_1 \leftarrow \min(y_1+3,\, y_2-1)$ and $y_2 \leftarrow \max(y_2-3,\, y_1+1)$, while
-$x_1, x_2$ are left untouched. This is followed by 5-pixel padding on \emph{all four} sides,
-clipped to the image bounds, to prevent text from touching borders. The resulting coordinates
-$(y_1, y_2, x_1, x_2)$ are used to crop the image.
+If no row or no column exceeds its threshold, the image is discarded. Otherwise, the row
+coordinates are first shrunk by 3 pixels,
+\begin{equation}
+y_1' = \min(y_1+3,\, y_2-1), \qquad y_2' = \max(y_2-3,\, y_1'+1)
+\end{equation}
+and 5-pixel padding is then applied, clipped to the image bounds:
+\begin{equation}
+\begin{aligned}
+[y_a, y_b) &= [\max(0,\, y_1'-5),\; \min(h,\, y_2'+5)) \\
+[x_a, x_b) &= [\max(0,\, x_1-5),\; \min(w,\, x_2+5))
+\end{aligned}
+\end{equation}
+The net vertical margin around the detected rows is therefore tighter than the horizontal
+one. The crop is given by rows $[y_a, y_b)$ and columns $[x_a, x_b)$.
 
 \subsubsection{Aspect-Preserving Resize to Square}
 
@@ -72,10 +80,10 @@ aspect ratio without distortion.
 \label{app:ink-ratio-filter}
 
 We define the ink ratio of an image as the fraction of pixels with intensity below 250.
-Images whose ink ratio falls below a threshold are discarded (and stored in a separate
-``rejected'' folder for inspection). The thresholds are: $0.010$ for full IAM images,
-$0.010$ for IAM patches, $0.015$ for RIMES $448\times448$ batches (which contain white
-padding), and $0.020$ for RIMES mosaics.
+Images whose ink ratio falls below a threshold are discarded. The thresholds are: $0.010$
+for full IAM images, $0.010$ for IAM patches, $0.015$ for RIMES $448\times448$ batches, and
+$0.020$ for RIMES mosaics. Rejected images are stored in a separate folder for inspection,
+with the exception of the final, incomplete mosaic of a writer.
 
 \subsubsection{IAM Dataset Preprocessing}
 
@@ -139,7 +147,11 @@ the pipeline.
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.9\linewidth]{images/iam-preprocessing.png}
-\caption{Preprocessing of an IAM form: the grayscale image (left) is binarized (center) to detect guide lines (red/green, detected by erosion/dilation) and the handwritten text region (blue box); this region is then extracted, cropped, and resized to $448\times448$ pixels (right). The cropped region is also split into a $2\times2$ grid of patches, each independently resized to $448\times448$ pixels, so that each form yields up to five images.}
+\caption{Preprocessing of an IAM form. The grayscale form (left) is binarized and its
+horizontal guide lines are detected (center); the handwritten region lies between the second
+and third lines (green). After removal of the dark left margin and tight cropping (blue box),
+the text is resized to $448\times448$ (full image) and also split into a $2\times2$ grid
+(red lines), whose patches are resized independently (right).}
 \label{fig:iam-preprocessing}
 \end{figure}
 
@@ -164,8 +176,8 @@ discard the rows in which more than $50\%$ of the pixels are black, keeping the 
 first and the last row that are not.
 \item \textbf{Tight cropping:} the whitespace around the text is removed using the
 projection-based algorithm with $\rho = 0.018$ (Appendix~\ref{app:tight-cropping}).
-\item \textbf{Splitting:} lines wider than $896$ pixels are split at the midpoint into two
-segments, to avoid excessively long lines after resizing.
+\item \textbf{Splitting:} cropped lines wider than $896$ pixels (measured before resizing)
+are split once at the midpoint into two segments, which are then treated as separate lines.
 \item \textbf{Height normalization:} every line is resized to height $H = 89$ pixels, preserving
 the aspect ratio, so that its width becomes $w' = \text{round}(w \cdot H / h)$. No horizontal
 padding is applied.
@@ -173,98 +185,112 @@ padding is applied.
 After this stage, every line has the same height and a variable width.
 
 \paragraph{Stage 2: batch construction (per writer).}
-The lines of a writer are concatenated horizontally into a single long strip, with a $15$-pixel
-white gap between consecutive lines so that they are not read as one. The strip is then cut every
-$448$ pixels into slices of size $89\times448$ (the last one is right-padded with white). Note
-that a slice does not correspond to an original line: it may contain the end of one line and the
-beginning of the next. Finally, $N_{\text{batch}} = 5$ consecutive slices are stacked vertically,
-giving an image of size $445\times448$, and $3$ white rows are appended at the bottom to obtain a
-$448\times448$ batch. Batches with too little ink (typically the last one, which is often almost
-empty) are discarded according to the ink-ratio filter (See Appendix~\ref{app:ink-ratio-filter}).
+The line segments of a writer are concatenated horizontally into a single strip, with a
+$15$-pixel white gap between consecutive segments (including the two halves of a split line).
+The strip is cut every $448$ pixels into slices of size $89\times448$, the last one being
+right-padded with white. A slice therefore does not necessarily correspond to an original
+line. Up to $N_{\text{batch}} = 5$ consecutive slices are stacked vertically, and the result
+is padded at the bottom with white to $448\times448$ (3 rows for a full batch, more if fewer
+than five slices remain). Batches below the ink-ratio threshold are discarded
+(see Appendix~\ref{app:ink-ratio-filter}).
 
 \paragraph{Stage 3: mosaics.}
-To obtain more samples per writer, the surviving batches are combined into $2\times2$ mosaics:
-each batch is downscaled to $224\times224$ and four batches, taken in generation order, are tiled
-into a $448\times448$ image. For example, a writer with $9$ batches yields three mosaics: batches
-$1$--$4$, batches $5$--$8$, and a final one made of batch $9$ plus three batches already used, with
-the tile positions randomly shuffled. If a writer has fewer than four batches, the missing tiles
-are left white. Mosaics with too little ink are discarded according to the ink-ratio filter 
-(See Appendix~\ref{app:ink-ratio-filter}). Both batches and mosaics are saved as
-outputs. Figure~\ref{fig:rimes-preprocessing} illustrates stages 1 and 2.
+The surviving batches of a writer are combined into $2\times2$ mosaics: each batch is
+downscaled to $224\times224$, and groups of four consecutive batches are tiled into a
+$448\times448$ image. If the last group is incomplete, it is filled with the first batches
+of the same writer; if the writer has fewer than four batches, it is filled with blank tiles.
+The tile positions of this last mosaic are randomly shuffled. Mosaics below the ink-ratio
+threshold are discarded. Both batches and mosaics are saved as outputs.
+Figure~\ref{fig:rimes-preprocessing} illustrates stages 1 and 2.
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=1.0\linewidth]{images/rimes-preprocessing.png}
-\caption{Preprocessing of RIMES text lines for a given writer. Each original line (left, e.g. \texttt{eval2011-0\_000001.jpg}) is binarized via Otsu thresholding and tight-cropped (blue bounding boxes, center) using the projection-based algorithm; the corresponding grayscale crop is then extracted and resized to a common height (right of center). The lines of the writer are concatenated into a single strip, cut into slices of width $448$ pixels, and $5$ slices are stacked vertically into a $448\times448$ batch (right), with unused space padded in white. Slices do not necessarily align with the original lines. Batches are subsequently combined into $2\times2$ mosaics (not shown).}
+\caption{Preprocessing of the RIMES lines of one writer. Each line (left) is binarized to
+compute a tight crop (blue boxes), and the grayscale crop is split in two if wider than
+$896$ pixels. The segments are then resized to a height of $89$ pixels, concatenated, cut
+into $448$-pixel slices and stacked into $448\times448$ batches (resizing and concatenation
+are not shown as separate steps). Groups of four batches form $2\times2$ mosaics.}
 \label{fig:rimes-preprocessing}
 \end{figure}
 
 \subsection{Dataset Statistics: Distribution Figures}\label{app:dataset-stats-figures}
 
-Figure~\ref{fig:dataset-distribution} shows the per-author image count distributions for both datasets after preprocessing, complementing the summary statistics of Table~\ref{tab:dataset-stats}. The IAM histogram (top) is dominated by a large spike at 1--2 images per author, with a long, sparse tail extending up to the outlier author with 59 images. The RIMES histogram is comparatively broader and shifted toward higher counts, peaking around 3 batches per author and extending up to 10, reflecting a more even but still right-skewed spread. The boxplot comparison (bottom) further highlights this asymmetry: IAM's interquartile range is narrow and close to zero, with the extreme outlier and long upper whisker revealing a much heavier tail, while RIMES shows a wider, more centrally distributed spread with a shorter relative tail.
+Figure~\ref{fig:dataset-distribution} shows the distribution of images per author after
+preprocessing, complementing Table~\ref{tab:dataset-stats}. IAM comprises $7{,}674$ images
+from $657$ authors (mean $11.68$, median $5$, standard deviation $15.10$, range $4$--$294$).
+Its distribution is strongly right-skewed: the typical author has about five images (one full
+form and its four patches), while a few authors contribute many more. RIMES comprises
+$13{,}176$ images, including both batches and mosaics, from $1{,}600$ writers (mean $8.24$,
+median $8$, standard deviation $3.76$, range $2$--$32$), and is considerably more balanced.
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.65\linewidth]{images/distribution_images.png}
+\includegraphics[width=\linewidth]{images/distribution_images.png}
 \\[0.5em]
 \includegraphics[width=0.7\linewidth]{images/boxplot_comparison.png}
-\caption{Distribution of images per author for the preprocessed IAM and RIMES datasets. \textbf{Top:} per-dataset histograms with mean (yellow) and median (orange) overlaid, showing the strong right skew of IAM compared to the broader, more centrally distributed RIMES spread. \textbf{Bottom:} side-by-side boxplot comparison, highlighting the extreme outlier author in IAM (59 images) against the wider but shorter-tailed RIMES distribution (max 10 images).}
+\caption{Images per author in the preprocessed IAM and RIMES datasets. \textbf{Top:}
+histograms with mean (yellow) and median (orange). \textbf{Bottom:} box plots, with median
+(yellow line) and mean (orange diamond).}
 \label{fig:dataset-distribution}
 \end{figure}
 
 \subsection{Hyperparameter Configuration}\label{app:hyperparams}
 
-Table~\ref{tab:hyperparams-appendix} summarizes the hyperparameter configuration used across the 72-model sweep, 
-including values already discussed in the main text (Section~\ref{sec:experiments}) 
-and additional training-setup details not otherwise reported, such as maximum epochs, 
-embedding dimension, and data-loading workers. Loss-specific margins follow Section~\ref{sec:methodology}: 
-$m=1.0$ for Contrastive and $m=0.5$ for Triplet.
+The study comprises $72$ runs ($6$ backbones $\times$ $4$ source--target combinations
+$\times$ $3$ losses). Table~\ref{tab:hyperparams-appendix} summarizes the shared
+configuration. In same-dataset experiments, writers are split into $70\%$ training, $10\%$
+validation and $20\%$ test. In cross-dataset experiments, source writers are split into
+$90\%$ training and $10\%$ validation, and all target writers are used for testing. Each
+training epoch uses $2{,}000$ genuine and $2{,}000$ impostor pairs (BCE and Contrastive) or
+$2{,}000$ triplets (Triplet), resampled after every epoch. Validation and test sets contain
+all genuine pairs and an equal number of impostor pairs. The best checkpoint according to
+validation loss is restored before testing.
 
 \begin{table}[htbp]
 \centering
-\caption{Hyperparameter configuration shared across the 72 model configurations. Loss-specific settings are indicated where applicable.}
+\caption{Training configuration.}
 \label{tab:hyperparams-appendix}
 \begin{tabular}{ll}
 \hline
 \textbf{Hyperparameter} & \textbf{Configuration} \\
 \hline
 Batch size & 16 \\
-Maximum epochs & 50 \\
-Early stopping & Patience = 5 \\
-Image size & $448 \times 448$ pixels \\
+Maximum epochs & 30 \\
+Early stopping & Patience = 4 (validation loss) \\
+Image size & $448 \times 448$ pixels, 1 channel \\
 Embedding dimension & 32 \\
 Margin & 1.0 (Contrastive), 0.5 (Triplet) \\
-Positive ratio & 0.5 \\
+Positive ratio (BCE, Contrastive) & 0.5 \\
 Dropout & 0.2 \\
 Frozen encoder layers & 3 \\
-Negative resampling & Every epoch (all losses) \\
+Resampling of training samples & Every epoch \\
+Mixed precision & Enabled \\
+Random seed & 42 \\
 Data-loading workers & 4 \\
+GPU & NVIDIA Tesla T4 \\
 \hline
 \end{tabular}
 \end{table}
 
 \subsection{Training Dynamics}\label{app:training-curves}
 
-Figure~\ref{fig:training_curves} reports training and validation loss curves for the ResNet-18 
-backbone across all 12 loss$\times$split combinations. Across nearly all configurations, 
-training loss decreases monotonically, consistent with stable optimization; however, 
-validation-loss behavior differs substantially by loss function and split. Under BCE, 
-validation loss tracks training loss relatively closely on the same-dataset splits 
-(IAM$\to$IAM, RIMES$\to$RIMES), while the cross-dataset splits show an early divergence between 
-the two curves (e.g., IAM$\to$RIMES), consistent with the same-vs-cross-dataset generalization 
-gap discussed in Section~\ref{sec:cross-dataset}. Under Contrastive and, more markedly, 
-under Triplet Loss, validation loss is considerably noisier and frequently non-monotonic, 
-with pronounced oscillations and, in several cases (e.g., Triplet on IAM$\to$IAM and IAM$\to$RIMES), 
-no clear downward trend despite steadily decreasing training loss -- indicative of a widening 
-train--validation gap rather than smooth joint convergence. Training run lengths also vary 
-considerably across configurations, from as few as 6 epochs (Triplet, RIMES$\to$RIMES) to 
-over 40 (BCE, IAM$\to$IAM), reflecting the early-stopping criterion (patience 5, Appendix~\ref{app:hyperparams}) 
-being triggered at different points depending on the stability of the validation signal for each configuration.
+Figure~\ref{fig:training_curves} reports the training and validation loss curves of the
+ResNet-18 backbone for all $12$ loss--split combinations. Validation data always come from
+the source dataset, so in cross-dataset runs these curves do not measure generalization to
+the target dataset. Training loss decreases overall in all runs, with minor oscillations.
+When RIMES is the source, the curves decrease steadily and validation loss stays below
+training loss, and all six runs reach the $30$-epoch limit. When IAM is the source,
+behaviour is less regular: five of the six runs stop early, the exception being Contrastive
+IAM$\to$IAM. The clearest train--validation gap appears with Triplet Loss, where training
+loss keeps decreasing while validation loss plateaus. Run lengths range from $10$ epochs
+(Contrastive and Triplet, IAM$\to$RIMES) to $30$.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{images/training_history_resnet18.png}
-  \caption{Training and validation loss curves, ResNet-18, all 12 loss$\times$split combinations.}
+  \caption{Training and source-validation loss curves, ResNet-18, all $12$ loss--split
+  combinations.}
   \label{fig:training_curves}
 \end{figure}
 
