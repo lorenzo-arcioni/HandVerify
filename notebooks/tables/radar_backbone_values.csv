@@ -1,5 +1,5 @@
 backbone,AUC,d',GAR@FAR1%,GAR@FAR0.1%,EER
-efficientnet_b0,0.8808,1.9046,0.2877,0.0916,0.1838
+efficientnet_b0,0.8778,1.8809,0.2832,0.0823,0.1864
 efficientnet_b1,0.8318,1.7563,0.3052,0.1101,0.2178
 mobilenet_v3_large,0.8377,1.6592,0.2584,0.0708,0.2217
 mobilenet_v3_small,0.8452,1.7614,0.281,0.0876,0.2154

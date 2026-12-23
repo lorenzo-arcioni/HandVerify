@@ -4,44 +4,119 @@
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
 \Newlabel{1}{1}
-\@writefile{toc}{\contentsline {subparagraph}{Acknowledgements}{1}{section*.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subparagraph}{Funding}{1}{section*.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subparagraph}{Conflict of interest}{1}{section*.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subparagraph}{Ethics approval}{1}{section*.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {subparagraph}{Data availability}{1}{section*.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {subparagraph}{Code availability}{1}{section*.8}\protected@file@percent }
-\@writefile{toc}{\contentsline {subparagraph}{Author contributions}{1}{section*.9}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {A}Implementation Details}{2}{appendix.a.A}\protected@file@percent }
-\newlabel{app:implementation}{{A}{2}{Implementation Details}{appendix.a.A}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Preprocessing Pipeline Details}{2}{subsection.a.A.1}\protected@file@percent }
-\newlabel{app:preprocessing}{{A.1}{2}{Preprocessing Pipeline Details}{subsection.a.A.1}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.1.1}Binarization as an Auxiliary Mask}{2}{subsubsection.a.A.1.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.1.2}Tight Cropping}{2}{subsubsection.a.A.1.2}\protected@file@percent }
-\newlabel{app:tight-cropping}{{A.1.2}{2}{Tight Cropping}{subsubsection.a.A.1.2}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.1.3}Aspect-Preserving Resize to Square}{2}{subsubsection.a.A.1.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.1.4}Ink-Based Quality Filtering}{2}{subsubsection.a.A.1.4}\protected@file@percent }
-\newlabel{app:ink-ratio-filter}{{A.1.4}{2}{Ink-Based Quality Filtering}{subsubsection.a.A.1.4}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.1.5}IAM Dataset Preprocessing}{3}{subsubsection.a.A.1.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.1.6}RIMES Dataset Preprocessing}{3}{subsubsection.a.A.1.6}\protected@file@percent }
-\newlabel{app:rimes-preprocessing}{{A.1.6}{3}{RIMES Dataset Preprocessing}{subsubsection.a.A.1.6}{}}
-\@writefile{toc}{\contentsline {paragraph}{Stage 1: line-level processing.}{3}{section*.10}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {A1}{\ignorespaces Preprocessing of an IAM form. The grayscale form (left) is binarized and its horizontal guide lines are detected (center); the handwritten region lies between the second and third lines (green). After removal of the dark left margin and tight cropping (blue box), the text is resized to $448\times 448$ (full image) and also split into a $2\times 2$ grid (red lines), whose patches are resized independently (right).}}{4}{figure.1}\protected@file@percent }
-\newlabel{fig:iam-preprocessing}{{A1}{4}{Preprocessing of an IAM form. The grayscale form (left) is binarized and its horizontal guide lines are detected (center); the handwritten region lies between the second and third lines (green). After removal of the dark left margin and tight cropping (blue box), the text is resized to $448\times 448$ (full image) and also split into a $2\times 2$ grid (red lines), whose patches are resized independently (right)}{figure.1}{}}
-\@writefile{toc}{\contentsline {paragraph}{Stage 2: batch construction (per writer).}{4}{section*.11}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Stage 3: mosaics.}{4}{section*.12}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Dataset Statistics: Distribution Figures}{4}{subsection.a.A.2}\protected@file@percent }
-\newlabel{app:dataset-stats-figures}{{A.2}{4}{Dataset Statistics: Distribution Figures}{subsection.a.A.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.3}Hyperparameter Configuration}{4}{subsection.a.A.3}\protected@file@percent }
-\newlabel{app:hyperparams}{{A.3}{4}{Hyperparameter Configuration}{subsection.a.A.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {A2}{\ignorespaces Preprocessing of the RIMES lines of one writer. Each line (left) is binarized to compute a tight crop (blue boxes), and the grayscale crop is split in two if wider than $896$ pixels. The segments are then resized to a height of $89$ pixels, concatenated, cut into $448$-pixel slices and stacked into $448\times 448$ batches (resizing and concatenation are not shown as separate steps). Groups of four batches form $2\times 2$ mosaics.}}{5}{figure.2}\protected@file@percent }
-\newlabel{fig:rimes-preprocessing}{{A2}{5}{Preprocessing of the RIMES lines of one writer. Each line (left) is binarized to compute a tight crop (blue boxes), and the grayscale crop is split in two if wider than $896$ pixels. The segments are then resized to a height of $89$ pixels, concatenated, cut into $448$-pixel slices and stacked into $448\times 448$ batches (resizing and concatenation are not shown as separate steps). Groups of four batches form $2\times 2$ mosaics}{figure.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {A1}{\ignorespaces Training configuration.}}{5}{table.1}\protected@file@percent }
-\newlabel{tab:hyperparams-appendix}{{A1}{5}{Training configuration}{table.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.4}Training Dynamics}{5}{subsection.a.A.4}\protected@file@percent }
-\newlabel{app:training-curves}{{A.4}{5}{Training Dynamics}{subsection.a.A.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Results}{1}{section.1}\protected@file@percent }
+\newlabel{sec:results}{{1}{1}{Results}{section.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Evaluation protocol}{1}{subsection.1.1}\protected@file@percent }
+\newlabel{sec:protocol}{{1.1}{1}{Evaluation protocol}{subsection.1.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Evaluation protocol and pair counts for each dataset split. Writer counts refer to the train, validation, and test partitions. For each partition, the number of genuine and impostor pairs is equal, corresponding to the 50\% positive-ratio setting. Genuine pairs are fixed, whereas impostor pairs are sampled from a larger candidate pool and resampled every epoch. The same pair-generation procedure is used across all backbone/loss configurations, so pair counts are identical across the 18 configurations within each split.}}{2}{table.1}\protected@file@percent }
+\newlabel{tab:protocol}{{1}{2}{Evaluation protocol and pair counts for each dataset split. Writer counts refer to the train, validation, and test partitions. For each partition, the number of genuine and impostor pairs is equal, corresponding to the 50\% positive-ratio setting. Genuine pairs are fixed, whereas impostor pairs are sampled from a larger candidate pool and resampled every epoch. The same pair-generation procedure is used across all backbone/loss configurations, so pair counts are identical across the 18 configurations within each split}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.2}Same-dataset performance}{2}{subsection.1.2}\protected@file@percent }
+\newlabel{sec:same-dataset}{{1.2}{2}{Same-dataset performance}{subsection.1.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Same-dataset verification performance (mean $\pm $ std across 6 backbones; Table~5).}}{2}{table.2}\protected@file@percent }
+\newlabel{tab:same-dataset}{{2}{2}{Same-dataset verification performance (mean $\pm $ std across 6 backbones; Table~5)}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.3}Cross-dataset generalization}{2}{subsection.1.3}\protected@file@percent }
+\newlabel{sec:cross-dataset}{{1.3}{2}{Cross-dataset generalization}{subsection.1.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Cross-dataset verification performance (mean $\pm $ std across 6 backbones; Table~5).}}{3}{table.3}\protected@file@percent }
+\newlabel{tab:cross-dataset}{{3}{3}{Cross-dataset verification performance (mean $\pm $ std across 6 backbones; Table~5)}{table.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces AUC, EER and $d'$, same-dataset vs.\ cross-dataset, aggregated per loss (mean $\pm $ std across 6 backbones).}}{3}{figure.1}\protected@file@percent }
+\newlabel{fig:same-vs-cross}{{1}{3}{AUC, EER and $d'$, same-dataset vs.\ cross-dataset, aggregated per loss (mean $\pm $ std across 6 backbones)}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.4}Fixed operating points (FAR/FRR trade-off)}{3}{subsection.1.4}\protected@file@percent }
+\newlabel{sec:operating-points}{{1.4}{3}{Fixed operating points (FAR/FRR trade-off)}{subsection.1.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces GAR at fixed FAR, best (backbone, loss) per split (Table~\ref {tab:ours-best}).}}{3}{table.4}\protected@file@percent }
+\newlabel{tab:operating-points}{{4}{3}{GAR at fixed FAR, best (backbone, loss) per split (Table~\ref {tab:ours-best})}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.5}Per-backbone analysis}{3}{subsection.1.5}\protected@file@percent }
+\newlabel{sec:per-backbone}{{1.5}{3}{Per-backbone analysis}{subsection.1.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces AUC and EER, mean across the 6 backbones, per loss$\times $split combination.}}{4}{figure.2}\protected@file@percent }
+\newlabel{fig:heatmap-aggregated}{{2}{4}{AUC and EER, mean across the 6 backbones, per loss$\times $split combination}{figure.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Per-backbone verification metrics, averaged across all 12 loss$\times $split combinations.}}{4}{table.5}\protected@file@percent }
+\newlabel{tab:radar-values}{{5}{4}{Per-backbone verification metrics, averaged across all 12 loss$\times $split combinations}{table.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Per-backbone verification profile, averaged across all loss functions and dataset splits. Axis ranges scaled between observed min/max per metric; annotated values are raw means (Table~\ref {tab:radar-values}). Color by architecture family (blue: ResNet, orange: EfficientNet, green: MobileNetV3). Darker shade = larger variant.}}{5}{figure.3}\protected@file@percent }
+\newlabel{fig:radar-backbone}{{3}{5}{Per-backbone verification profile, averaged across all loss functions and dataset splits. Axis ranges scaled between observed min/max per metric; annotated values are raw means (Table~\ref {tab:radar-values}). Color by architecture family (blue: ResNet, orange: EfficientNet, green: MobileNetV3). Darker shade = larger variant}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.6}Paired analysis of loss-function performance}{5}{subsection.1.6}\protected@file@percent }
+\newlabel{sec:significance}{{1.6}{5}{Paired analysis of loss-function performance}{subsection.1.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Paired Wilcoxon signed-rank test on AUC ($n=24$: 6 backbones $\times $ 4 splits).}}{5}{table.6}\protected@file@percent }
+\newlabel{tab:wilcoxon}{{6}{5}{Paired Wilcoxon signed-rank test on AUC ($n=24$: 6 backbones $\times $ 4 splits)}{table.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.7}High-precision validation with an exhaustive impostor pool}{5}{subsection.1.7}\protected@file@percent }
+\newlabel{sec:exhaustive}{{1.7}{5}{High-precision validation with an exhaustive impostor pool}{subsection.1.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Exhaustive-impostor-pool validation, RIMES$\to $IAM, ResNet-18 + Contrastive, vs.\ the balanced protocol.}}{6}{table.7}\protected@file@percent }
+\newlabel{tab:exhaustive}{{7}{6}{Exhaustive-impostor-pool validation, RIMES$\to $IAM, ResNet-18 + Contrastive, vs.\ the balanced protocol}{table.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.8}Best-model summary}{6}{subsection.1.8}\protected@file@percent }
+\newlabel{sec:roc-det}{{1.8}{6}{Best-model summary}{subsection.1.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Best-performing (backbone, loss) configuration per split.}}{6}{table.8}\protected@file@percent }
+\newlabel{tab:ours-best}{{8}{6}{Best-performing (backbone, loss) configuration per split}{table.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Classification metrics at the EER threshold, best (backbone, loss) per split.}}{6}{table.9}\protected@file@percent }
+\newlabel{tab:classification-metrics}{{9}{6}{Classification metrics at the EER threshold, best (backbone, loss) per split}{table.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces ROC curves, ResNet-18, all losses/splits. Bootstrap 95\% confidence intervals for AUC are reported in each panel legend.}}{7}{figure.4}\protected@file@percent }
+\newlabel{fig:roc}{{4}{7}{ROC curves, ResNet-18, all losses/splits. Bootstrap 95\% confidence intervals for AUC are reported in each panel legend}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.9}Score distributions and the Gaussianity assumption}{7}{subsection.1.9}\protected@file@percent }
+\newlabel{sec:distributions}{{1.9}{7}{Score distributions and the Gaussianity assumption}{subsection.1.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces DET curves (log-log), ResNet-18, all losses/splits.}}{8}{figure.5}\protected@file@percent }
+\newlabel{fig:det}{{5}{8}{DET curves (log-log), ResNet-18, all losses/splits}{figure.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Genuine (green)/impostor (red) scores with fitted Gaussian overlays, ResNet-18, all loss$\times $split combinations. Dotted lines: EER threshold. None of the 24 distributions shown pass Shapiro--Wilk at $\alpha =0.05$.}}{8}{figure.6}\protected@file@percent }
+\newlabel{fig:distributions}{{6}{8}{Genuine (green)/impostor (red) scores with fitted Gaussian overlays, ResNet-18, all loss$\times $split combinations. Dotted lines: EER threshold. None of the 24 distributions shown pass Shapiro--Wilk at $\alpha =0.05$}{figure.6}{}}
+\citation{MOSZCZYNSKI2019e4}
+\citation{fiel2015,christlein2015}
+\citation{keglevic2018}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.10}Failure-case analysis}{9}{subsection.1.10}\protected@file@percent }
+\newlabel{sec:failure-analysis}{{1.10}{9}{Failure-case analysis}{subsection.1.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.11}Comparison with prior work}{9}{subsection.1.11}\protected@file@percent }
+\newlabel{sec:sota}{{1.11}{9}{Comparison with prior work}{subsection.1.11}{}}
+\citation{fiel2015}
+\citation{christlein2017}
+\citation{keglevic2018}
+\citation{afzali2024}
+\citation{scribeverif2026}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Top false accepts, RIMES$\to $IAM, ResNet-18 + Contrastive. Each row shows one impostor pair scored well above the EER threshold ($0.8424$), with the assigned score and the margin $\Delta $ above threshold.}}{10}{figure.7}\protected@file@percent }
+\newlabel{fig:false-accepts}{{7}{10}{Top false accepts, RIMES$\to $IAM, ResNet-18 + Contrastive. Each row shows one impostor pair scored well above the EER threshold ($0.8424$), with the assigned score and the margin $\Delta $ above threshold}{figure.7}{}}
+\@writefile{toc}{\contentsline {subparagraph}{Acknowledgements}{10}{section*.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Top false rejects, RIMES$\to $IAM, ResNet-18 + Contrastive. Each row shows one genuine pair scored well below the EER threshold ($0.8424$), with the assigned score and the margin $\Delta $ below threshold.}}{11}{figure.8}\protected@file@percent }
+\newlabel{fig:false-rejects}{{8}{11}{Top false rejects, RIMES$\to $IAM, ResNet-18 + Contrastive. Each row shows one genuine pair scored well below the EER threshold ($0.8424$), with the assigned score and the margin $\Delta $ below threshold}{figure.8}{}}
+\@writefile{toc}{\contentsline {subparagraph}{Funding}{11}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Conflict of interest}{11}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Ethics approval}{11}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Data availability}{11}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Code availability}{11}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Author contributions}{11}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {A}Implementation Details}{11}{appendix.a.A}\protected@file@percent }
+\newlabel{app:implementation}{{A}{11}{Implementation Details}{appendix.a.A}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Preprocessing Pipeline Details}{11}{subsection.a.A.1}\protected@file@percent }
+\newlabel{app:preprocessing}{{A.1}{11}{Preprocessing Pipeline Details}{subsection.a.A.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Prior work on CNN-based writer identification/verification.}}{12}{table.10}\protected@file@percent }
+\newlabel{tab:sota}{{10}{12}{Prior work on CNN-based writer identification/verification}{table.10}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.1.1}Binarization as an Auxiliary Mask}{12}{subsubsection.a.A.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.1.2}Tight Cropping}{12}{subsubsection.a.A.1.2}\protected@file@percent }
+\newlabel{app:tight-cropping}{{A.1.2}{12}{Tight Cropping}{subsubsection.a.A.1.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.1.3}Aspect-Preserving Resize to Square}{13}{subsubsection.a.A.1.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.1.4}Ink-Based Quality Filtering}{13}{subsubsection.a.A.1.4}\protected@file@percent }
+\newlabel{app:ink-ratio-filter}{{A.1.4}{13}{Ink-Based Quality Filtering}{subsubsection.a.A.1.4}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.1.5}IAM Dataset Preprocessing}{13}{subsubsection.a.A.1.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A1}{\ignorespaces Preprocessing of an IAM form. The grayscale form (left) is binarized and its horizontal guide lines are detected (center); the handwritten region lies between the second and third lines (green). After removal of the dark left margin and tight cropping (blue box), the text is resized to $448\times 448$ (full image) and also split into a $2\times 2$ grid (red lines), whose patches are resized independently (right).}}{14}{figure.1}\protected@file@percent }
+\newlabel{fig:iam-preprocessing}{{A1}{14}{Preprocessing of an IAM form. The grayscale form (left) is binarized and its horizontal guide lines are detected (center); the handwritten region lies between the second and third lines (green). After removal of the dark left margin and tight cropping (blue box), the text is resized to $448\times 448$ (full image) and also split into a $2\times 2$ grid (red lines), whose patches are resized independently (right)}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.1.6}RIMES Dataset Preprocessing}{14}{subsubsection.a.A.1.6}\protected@file@percent }
+\newlabel{app:rimes-preprocessing}{{A.1.6}{14}{RIMES Dataset Preprocessing}{subsubsection.a.A.1.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Stage 1: line-level processing.}{14}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Stage 2: batch construction (per writer).}{14}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Stage 3: mosaics.}{14}{section*.12}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A2}{\ignorespaces Preprocessing of the RIMES lines of one writer. Each line (left) is binarized to compute a tight crop (blue boxes), and the grayscale crop is split in two if wider than $896$ pixels. The segments are then resized to a height of $89$ pixels, concatenated, cut into $448$-pixel slices and stacked into $448\times 448$ batches (resizing and concatenation are not shown as separate steps). Groups of four batches form $2\times 2$ mosaics.}}{15}{figure.2}\protected@file@percent }
+\newlabel{fig:rimes-preprocessing}{{A2}{15}{Preprocessing of the RIMES lines of one writer. Each line (left) is binarized to compute a tight crop (blue boxes), and the grayscale crop is split in two if wider than $896$ pixels. The segments are then resized to a height of $89$ pixels, concatenated, cut into $448$-pixel slices and stacked into $448\times 448$ batches (resizing and concatenation are not shown as separate steps). Groups of four batches form $2\times 2$ mosaics}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Dataset Statistics: Distribution Figures}{15}{subsection.a.A.2}\protected@file@percent }
+\newlabel{app:dataset-stats-figures}{{A.2}{15}{Dataset Statistics: Distribution Figures}{subsection.a.A.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.3}Hyperparameter Configuration}{15}{subsection.a.A.3}\protected@file@percent }
+\newlabel{app:hyperparams}{{A.3}{15}{Hyperparameter Configuration}{subsection.a.A.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {A1}{\ignorespaces Training configuration.}}{15}{table.1}\protected@file@percent }
+\newlabel{tab:hyperparams-appendix}{{A1}{15}{Training configuration}{table.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {A3}{\ignorespaces Images per author in the preprocessed IAM and RIMES datasets. \textbf  {Top:} histograms with mean (yellow) and median (orange). \textbf  {Bottom:} box plots, with median (yellow line) and mean (orange diamond).}}{16}{figure.3}\protected@file@percent }
+\newlabel{fig:dataset-distribution}{{A3}{16}{Images per author in the preprocessed IAM and RIMES datasets. \textbf {Top:} histograms with mean (yellow) and median (orange). \textbf {Bottom:} box plots, with median (yellow line) and mean (orange diamond)}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.4}Training Dynamics}{16}{subsection.a.A.4}\protected@file@percent }
+\newlabel{app:training-curves}{{A.4}{16}{Training Dynamics}{subsection.a.A.4}{}}
 \bibdata{sn-bibliography}
-\@writefile{lof}{\contentsline {figure}{\numberline {A3}{\ignorespaces Images per author in the preprocessed IAM and RIMES datasets. \textbf  {Top:} histograms with mean (yellow) and median (orange). \textbf  {Bottom:} box plots, with median (yellow line) and mean (orange diamond).}}{6}{figure.3}\protected@file@percent }
-\newlabel{fig:dataset-distribution}{{A3}{6}{Images per author in the preprocessed IAM and RIMES datasets. \textbf {Top:} histograms with mean (yellow) and median (orange). \textbf {Bottom:} box plots, with median (yellow line) and mean (orange diamond)}{figure.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {A4}{\ignorespaces Training and source-validation loss curves, ResNet-18, all $12$ loss--split combinations.}}{7}{figure.4}\protected@file@percent }
-\newlabel{fig:training_curves}{{A4}{7}{Training and source-validation loss curves, ResNet-18, all $12$ loss--split combinations}{figure.4}{}}
-\gdef \@abspage@last{7}
+\bibcite{MOSZCZYNSKI2019e4}{{1}{2019}{{Moszczynski}}{{}}}
+\bibcite{fiel2015}{{2}{2015}{{Fiel and Sablatnig}}{{}}}
+\bibcite{christlein2015}{{3}{2015}{{Christlein et~al.}}{{}}}
+\bibcite{keglevic2018}{{4}{2018}{{Keglevic et~al.}}{{}}}
+\bibcite{christlein2017}{{5}{2017}{{Christlein et~al.}}{{}}}
+\bibcite{afzali2024}{{6}{2024}{{Afzali et~al.}}{{}}}
+\bibcite{scribeverif2026}{{7}{2026}{{Wang et~al.}}{{}}}
+\@writefile{lof}{\contentsline {figure}{\numberline {A4}{\ignorespaces Training and source-validation loss curves, ResNet-18, all $12$ loss--split combinations.}}{17}{figure.4}\protected@file@percent }
+\newlabel{fig:training_curves}{{A4}{17}{Training and source-validation loss curves, ResNet-18, all $12$ loss--split combinations}{figure.4}{}}
+\gdef \@abspage@last{17}

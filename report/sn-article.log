@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2024.8.27)  22 DEC 2026 23:23
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2024.8.27)  23 DEC 2026 15:25
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -717,10 +717,15 @@ LaTeX Font Warning: Font shape `U/rsfs/m/n' in size <4.51686> not available
 
 LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 86
 .
-(./sections/Appendix.tex
+(./sections/Results.tex
 
-LaTeX Warning: Reference `sec:experiments' on page 1 undefined on input line 13
-.
+LaTeX Warning: Reference `subsubsec:dataset-pairings' on page 1 undefined on in
+put line 6.
+
+LaTeX Font Info:    Calculating math sizes for size <8.03> on input line 14.
+
+LaTeX Font Warning: Font shape `U/rsfs/m/n' in size <4.015> not available
+(Font)              size <5> substituted on input line 14.
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -728,6 +733,244 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
  [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+
+LaTeX Warning: Reference `sec:limitations' on page 2 undefined on input line 54
+.
+
+<images/same_vs_cross_comparison_aggregated.png, id=167, 1293.633pt x 353.8821p
+t>
+File: images/same_vs_cross_comparison_aggregated.png Graphic file (type png)
+<use images/same_vs_cross_comparison_aggregated.png>
+Package pdftex.def Info: images/same_vs_cross_comparison_aggregated.png  used o
+n input line 134.
+(pdftex.def)             Requested size: 483.69687pt x 132.31667pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [2
+pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.144 
+      
+pdfTeX warning (ext4): destination with the same identifier (name{table.2}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.144 
+      ]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [3
+pdfTeX warning (ext4): destination with the same identifier (name{table.3}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.172   \item M
+               obileNetV3-Small / IAM$\to$RIMES: AUC $=0.516$
+pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.172   \item M
+               obileNetV3-Small / IAM$\to$RIMES: AUC $=0.516$
+pdfTeX warning (ext4): destination with the same identifier (name{table.4}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.172   \item M
+               obileNetV3-Small / IAM$\to$RIMES: AUC $=0.516$ <./images/same_vs
+_cross_comparison_aggregated.png>]
+Underfull \hbox (badness 1163) in paragraph at lines 179--185
+[]\OT1/cmr/bx/n/10.03749 Contrastive-over-BCE AUC gain\OT1/cmr/m/n/10 , aver-ag
+ed across all four splits per back-bone: MobileNetV3-
+ []
+
+<images/metrics_heatmap_aggregated.png, id=195, 1111.7535pt x 353.6412pt>
+File: images/metrics_heatmap_aggregated.png Graphic file (type png)
+<use images/metrics_heatmap_aggregated.png>
+Package pdftex.def Info: images/metrics_heatmap_aggregated.png  used on input l
+ine 188.
+(pdftex.def)             Requested size: 483.69687pt x 153.85965pt.
+<images/radar_backbone_comparison.png, id=197, 765.0984pt x 642.4803pt>
+File: images/radar_backbone_comparison.png Graphic file (type png)
+<use images/radar_backbone_comparison.png>
+Package pdftex.def Info: images/radar_backbone_comparison.png  used on input li
+ne 226.
+(pdftex.def)             Requested size: 362.77264pt x 304.63232pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [4{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.279 \end{table}
+                 
+pdfTeX warning (ext4): destination with the same identifier (name{table.5}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.279 \end{table}
+                  <./images/metrics_heatmap_aggregated.png>]
+
+LaTeX Warning: Reference `subsubsec:dataset-pairings' on page 5 undefined on in
+put line 281.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [5
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.336 
+      
+pdfTeX warning (ext4): destination with the same identifier (name{table.6}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.336 
+       <./images/radar_backbone_comparison.png>]
+<images/roc_curves_resnet18.png, id=226, 1436.7276pt x 879.0441pt>
+File: images/roc_curves_resnet18.png Graphic file (type png)
+<use images/roc_curves_resnet18.png>
+Package pdftex.def Info: images/roc_curves_resnet18.png  used on input line 387
+.
+(pdftex.def)             Requested size: 483.69687pt x 295.93356pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [6
+pdfTeX warning (ext4): destination with the same identifier (name{table.7}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.415 
+      
+pdfTeX warning (ext4): destination with the same identifier (name{table.8}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.415 
+      
+pdfTeX warning (ext4): destination with the same identifier (name{table.9}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.415 
+      ]
+<images/det_curves_resnet18.png, id=238, 1436.4867pt x 875.6715pt>
+File: images/det_curves_resnet18.png Graphic file (type png)
+<use images/det_curves_resnet18.png>
+Package pdftex.def Info: images/det_curves_resnet18.png  used on input line 418
+.
+(pdftex.def)             Requested size: 483.69687pt x 294.85161pt.
+<images/score_distributions_resnet18.png, id=240, 1437.9321pt x 879.0441pt>
+File: images/score_distributions_resnet18.png Graphic file (type png)
+<use images/score_distributions_resnet18.png>
+Package pdftex.def Info: images/score_distributions_resnet18.png  used on input
+ line 465.
+(pdftex.def)             Requested size: 483.69687pt x 295.69214pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [7
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.486 
+       <./images/roc_curves_resnet18.png>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [8
+pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.486 
+      
+pdfTeX warning (ext4): destination with the same identifier (name{figure.6}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.486 
+       <./images/det_curves_resnet18.png> <./images/score_distributions_resnet1
+8.png>]
+<images/resnet18_contrastive_rimes_to_iam_false_accepts_grid.png, id=264, 569.4
+876pt x 512.6352pt>
+File: images/resnet18_contrastive_rimes_to_iam_false_accepts_grid.png Graphic f
+ile (type png)
+<use images/resnet18_contrastive_rimes_to_iam_false_accepts_grid.png>
+Package pdftex.def Info: images/resnet18_contrastive_rimes_to_iam_false_accepts
+_grid.png  used on input line 542.
+(pdftex.def)             Requested size: 435.32422pt x 391.87523pt.
+<images/resnet18_contrastive_rimes_to_iam_false_rejects_grid.png, id=265, 569.4
+876pt x 512.6352pt>
+File: images/resnet18_contrastive_rimes_to_iam_false_rejects_grid.png Graphic f
+ile (type png)
+<use images/resnet18_contrastive_rimes_to_iam_false_rejects_grid.png>
+Package pdftex.def Info: images/resnet18_contrastive_rimes_to_iam_false_rejects
+_grid.png  used on input line 552.
+(pdftex.def)             Requested size: 435.32422pt x 391.87523pt.
+
+
+LaTeX Warning: Reference `subsec:dataset-stats' on page 9 undefined on input li
+ne 563.
+
+
+LaTeX Warning: Reference `sec:limitations' on page 9 undefined on input line 59
+0.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [9]
+Underfull \hbox (badness 2608) in paragraph at lines 608--615
+[]\OT1/cmr/m/it/10.03749 Protocol mis-match. \OT1/cmr/m/n/10 Com-pa-ra-ble Siam
+ese \OT1/cmr/m/it/10.03749 ver-i-fi-ca-tion \OT1/cmr/m/n/10 stud-ies are typ-i-
+cally eval-u-ated on dif-fer-ent
+ []
+
+)
+
+Package hyperref Warning: Difference (3) between bookmark levels is greater 
+(hyperref)                than one, level fixed on input line 98.
+
+
+Package hyperref Warning: Difference (2) between bookmark levels is greater 
+(hyperref)                than one, level fixed on input line 103.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [10
+pdfTeX warning (ext4): destination with the same identifier (name{figure.7}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.105 \bmhead
+             {Conflict of interest} <./images/resnet18_contrastive_rimes_to_iam
+_false_accepts_grid.png>] (./sections/Appendix.tex
+
+LaTeX Warning: Reference `sec:experiments' on page 11 undefined on input line 1
+3.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [11
+pdfTeX warning (ext4): destination with the same identifier (name{figure.8}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.21 \end{equation}
+                    <./images/resnet18_contrastive_rimes_to_iam_false_rejects_g
+rid.png>]
 Runaway argument?
 {y_a, y_b) &= [\max (0,\, y_1'-5),\; \min (h,\, y_2'+5)) \\ [x_a, x_b\ETC.
 ./sections/Appendix.tex:123: Paragraph ended before \ams@start@box was complete
@@ -770,7 +1013,14 @@ So I shall assume that you typed `$$' both times.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [2]
+ [12
+pdfTeX warning (ext4): destination with the same identifier (name{table.10}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.123 $[0.22h, 0.85h]
+                     $. Second, $y_{\text{start}}$ and $y_{\text{end}}$ are ...
+]
 ./sections/Appendix.tex:123: Extra }, or forgotten $.
 \start@aligned ...edspace@left \ams@start@box {#1}
                                                   \bgroup \maxfields@ #2\rel...
@@ -898,69 +1148,128 @@ l.123 $[0.22h, 0.85h]$. Second, $y_
 I've inserted a begin-math/end-math symbol since I think
 you left one out. Proceed, with fingers crossed.
 
-<images/iam-preprocessing.png, id=133, 1037.7972pt x 433.62pt>
+<images/iam-preprocessing.png, id=334, 2882.77pt x 1204.5pt>
 File: images/iam-preprocessing.png Graphic file (type png)
 <use images/iam-preprocessing.png>
 Package pdftex.def Info: images/iam-preprocessing.png  used on input line 149.
-(pdftex.def)             Requested size: 435.32422pt x 181.88757pt.
+(pdftex.def)             Requested size: 435.32422pt x 181.88023pt.
+
+pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) ha
+s been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.150 \caption
+              {Preprocessing of an IAM form. The grayscale form (left) is bi...
+
+pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) ha
+s been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.154 ...tches are resized independently (right).}
+                                                  
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [3{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
-<images/rimes-preprocessing.png, id=152, 1076.823pt x 346.6551pt>
+ [13]
+<images/rimes-preprocessing.png, id=349, 4815.9925pt x 2171.11125pt>
 File: images/rimes-preprocessing.png Graphic file (type png)
 <use images/rimes-preprocessing.png>
 Package pdftex.def Info: images/rimes-preprocessing.png  used on input line 208
 .
-(pdftex.def)             Requested size: 483.69687pt x 155.713pt.
+(pdftex.def)             Requested size: 483.69687pt x 218.05144pt.
 
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) ha
+s been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.209 \caption
+              {Preprocessing of the RIMES lines of one writer. Each line (le...
+
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) ha
+s been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.213 ...of four batches form $2\times2$ mosaics.}
+                                                  
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-LaTeX Warning: Reference `tab:dataset-stats' on page 4 undefined on input line 
-220.
+LaTeX Warning: Reference `tab:dataset-stats' on page 14 undefined on input line
+ 220.
 
-<images/distribution_images.png, id=154, 1147.6476pt x 425.9112pt>
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [14 <./images/iam-preprocessing.png>]
+<images/distribution_images.png, id=362, 1147.6476pt x 425.9112pt>
 File: images/distribution_images.png Graphic file (type png)
 <use images/distribution_images.png>
 Package pdftex.def Info: images/distribution_images.png  used on input line 229
 .
 (pdftex.def)             Requested size: 483.69687pt x 179.50537pt.
-<images/boxplot_comparison.png, id=155, 860.013pt x 570.933pt>
+<images/boxplot_comparison.png, id=363, 860.013pt x 570.933pt>
 File: images/boxplot_comparison.png Graphic file (type png)
 <use images/boxplot_comparison.png>
 Package pdftex.def Info: images/boxplot_comparison.png  used on input line 231.
 
 (pdftex.def)             Requested size: 338.58632pt x 224.77121pt.
 
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) ha
+s been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.232 \caption
+              {Images per author in the preprocessed IAM and RIMES datasets....
+
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) ha
+s been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.234 (yellow line) and mean (orange diamond).}
+                                               
+
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-LaTeX Font Info:    Calculating math sizes for size <8.03> on input line 254.
 
-LaTeX Font Warning: Font shape `U/rsfs/m/n' in size <4.015> not available
-(Font)              size <5> substituted on input line 254.
-
-
+pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.252 \caption
+              {Training configuration.}
+pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.273 \end{tabular}
+                   
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [4
-pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) ha
-s been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.288 
-       <./images/iam-preprocessing.png>]
-<images/training_history_resnet18.png, id=171, 1437.9321pt x 879.0441pt>
+ [15 <./images/rimes-preprocessing.png>]
+<images/training_history_resnet18.png, id=371, 1437.9321pt x 879.0441pt>
 File: images/training_history_resnet18.png Graphic file (type png)
 <use images/training_history_resnet18.png>
 Package pdftex.def Info: images/training_history_resnet18.png  used on input li
 ne 291.
 (pdftex.def)             Requested size: 483.69687pt x 295.69214pt.
 
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) ha
+s been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.292   \caption
+                {Training and source-validation loss curves, ResNet-18, all ...
+
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) ha
+s been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.293   combinations.}
+                      
 
 ./sections/Appendix.tex:297: LaTeX Error: \begin{equation} on input line 60 end
 ed by \end{oldappendices}.
@@ -992,23 +1301,8 @@ or  <return>  to continue without it.
 )
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [5
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) ha
-s been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.122 \newpage
-              
-pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has
- been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.122 \newpage
-               <./images/rimes-preprocessing.png>] (./sn-article.bbl
-
-Package natbib Warning: Empty `thebibliography' environment on input line 46.
-
-)
+ [16 <./images/distribution_images.png> <./images/boxplot_comparison.png>]
+(./sn-article.bbl)
 
 ./sn-article.tex:126: LaTeX Error: \begin{appendices} on input line 4 ended by 
 \end{document}.
@@ -1026,24 +1320,7 @@ or  <return>  to continue without it.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [6
-pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) ha
-s been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.126 \end{document}
-                     <./images/distribution_images.png> <./images/boxplot_compa
-rison.png>]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [7
-pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) ha
-s been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.126 \end{document}
-                     <./images/training_history_resnet18.png>]
-(./sn-article.aux)
+ [17 <./images/training_history_resnet18.png>] (./sn-article.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -1057,47 +1334,54 @@ LaTeX Font Warning: Size substitutions with differences
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `sn-article.out' has not changed.
-(rerunfilecheck)             Checksum: FAD9888B8BFAA0E2EE21D6730F4591C1;3827.
+(rerunfilecheck)             Checksum: 0EAEFF7908E195026B7184340B20BABE;6454.
  )
 (\end occurred inside a group at level 1)
 
 ### semi simple group (level 1) entered at line 4 (\begingroup)
 ### bottom level 
 Here is how much of TeX's memory you used:
- 14681 strings out of 476098
- 224535 string characters out of 5793537
- 1939975 words of memory out of 5000000
- 36388 multiletter control sequences out of 15000+600000
- 590011 words of font info for 161 fonts, out of 8000000 for 9000
+ 14879 strings out of 476098
+ 229642 string characters out of 5793537
+ 1945975 words of memory out of 5000000
+ 36538 multiletter control sequences out of 15000+600000
+ 593166 words of font info for 173 fonts, out of 8000000 for 9000
  69 hyphenation exceptions out of 8191
- 90i,11n,93p,584b,781s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,13n,93p,1306b,633s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
 mbsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cmextra/c
 mbsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.
 pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></
 usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx6.pfb></usr/sha
-re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texl
-ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/share/texlive/tex
-mf-dist/fonts/type1/public/amsfonts/cm/cmbxti10.pfb></usr/share/texlive/texmf-d
-ist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fo
-nts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/ty
-pe1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
-lic/amsfonts/cm/cmmib10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
-msfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
-/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr
-17.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><
-/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/sha
-re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texli
-ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/tex
-mf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist
-/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/
-type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
-public/amsfonts/symbols/msbm10.pfb></usr/share/texmf/fonts/type1/public/cm-supe
-r/sfrm1000.pfb>
-Output written on sn-article.pdf (7 pages, 2915612 bytes).
+re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/share/texl
+ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmbxti10.pfb></usr/share/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/c
+m/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib
+10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb>
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/s
+hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/te
+xlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy
+7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><
+/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/sh
+are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/te
+xlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/
+texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/share/texmf/fon
+ts/type1/public/cm-super/sfrm1000.pfb>
+Output written on sn-article.pdf (17 pages, 7491067 bytes).
 PDF statistics:
- 306 PDF objects out of 1000 (max. 8388607)
- 236 compressed objects within 3 object streams
- 54 named destinations out of 1000 (max. 500000)
- 194 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 548 PDF objects out of 1000 (max. 8388607)
+ 424 compressed objects within 5 object streams
+ 96 named destinations out of 1000 (max. 500000)
+ 330 words of extra memory for PDF output out of 10000 (max. 10000000)
 

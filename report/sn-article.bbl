@@ -1,6 +1,6 @@
 %% BioMed_Central_Bib_Style_v1.01
 
-\begin{thebibliography}{0}
+\begin{thebibliography}{7}
 % BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
 \ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
 \ifx \binits  \undefined \def \binits#1{#1}\fi
@@ -42,5 +42,122 @@
 \ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
 \ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
 \csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{Moszczynski}{2019}]{MOSZCZYNSKI2019e4}
+\begin{barticle}
+\bauthor{\bsnm{Moszczynski}, \binits{J.}}:
+\batitle{The multi-individuality of handwriting}.
+\bjtitle{Forensic Science International}
+\bvolume{294},
+\bfpage{4}--\blpage{10}
+(\byear{2019})
+\doiurl{10.1016/j.forsciint.2018.10.030}
+\end{barticle}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{Fiel and Sablatnig}{2015}]{fiel2015}
+\begin{bchapter}
+\bauthor{\bsnm{Fiel}, \binits{S.}},
+\bauthor{\bsnm{Sablatnig}, \binits{R.}}:
+\bctitle{Writer identification and retrieval using a convolutional neural
+  network}.
+In: \bbtitle{Computer Analysis of Images and Patterns (CAIP)}.
+\bsertitle{LNCS},
+vol. \bseriesno{9257},
+pp. \bfpage{26}--\blpage{37}.
+\bpublisher{Springer},
+\blocation{Valletta, Malta}
+(\byear{2015}).
+\doiurl{10.1007/978-3-319-23117-4_3}
+\end{bchapter}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{Christlein et~al.}{2015}]{christlein2015}
+\begin{bchapter}
+\bauthor{\bsnm{Christlein}, \binits{V.}},
+\bauthor{\bsnm{Bernecker}, \binits{D.}},
+\bauthor{\bsnm{Maier}, \binits{A.}},
+\bauthor{\bsnm{Angelopoulou}, \binits{E.}}:
+\bctitle{Offline writer identification using convolutional neural network
+  activation features}.
+In: \bbtitle{Pattern Recognition (GCPR)}.
+\bsertitle{LNCS},
+vol. \bseriesno{9358},
+pp. \bfpage{540}--\blpage{552}.
+\bpublisher{Springer},
+\blocation{Aachen, Germany}
+(\byear{2015}).
+\doiurl{10.1007/978-3-319-24947-6_45}
+\end{bchapter}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{Keglevic et~al.}{2018}]{keglevic2018}
+\begin{bchapter}
+\bauthor{\bsnm{Keglevic}, \binits{M.}},
+\bauthor{\bsnm{Fiel}, \binits{S.}},
+\bauthor{\bsnm{Sablatnig}, \binits{R.}}:
+\bctitle{Learning features for writer retrieval and identification using
+  triplet {CNNs}}.
+In: \bbtitle{16th International Conference on Frontiers in Handwriting
+  Recognition (ICFHR)},
+pp. \bfpage{211}--\blpage{216}.
+\bpublisher{IEEE},
+\blocation{Niagara Falls, NY, USA}
+(\byear{2018}).
+\doiurl{10.1109/ICFHR-2018.2018.00045}
+\end{bchapter}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{Christlein et~al.}{2017}]{christlein2017}
+\begin{bchapter}
+\bauthor{\bsnm{Christlein}, \binits{V.}},
+\bauthor{\bsnm{Gropp}, \binits{M.}},
+\bauthor{\bsnm{Fiel}, \binits{S.}},
+\bauthor{\bsnm{Maier}, \binits{A.}}:
+\bctitle{Unsupervised feature learning for writer identification and writer
+  retrieval}.
+In: \bbtitle{14th IAPR International Conference on Document Analysis and
+  Recognition (ICDAR)},
+pp. \bfpage{991}--\blpage{997}
+(\byear{2017}).
+\doiurl{10.1109/ICDAR.2017.165}
+\end{bchapter}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{Afzali et~al.}{2024}]{afzali2024}
+\begin{barticle}
+\bauthor{\bsnm{Afzali}, \binits{P.}},
+\bauthor{\bsnm{Rezapour}, \binits{A.}},
+\bauthor{\bsnm{Rezaee~Jordehi}, \binits{A.}}:
+\batitle{Leveraging deep feature learning for handwriting biometric
+  authentication}.
+\bjtitle{International Journal of Research in Industrial Engineering}
+\bvolume{13}(\bissue{1}),
+\bfpage{88}--\blpage{103}
+(\byear{2024})
+\doiurl{10.22105/riej.2024.432510.1412}
+\end{barticle}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{Wang et~al.}{2026}]{scribeverif2026}
+\begin{barticle}
+\bauthor{\bsnm{Wang}, \binits{H.}},
+\bauthor{\bsnm{Li}, \binits{M.}},
+\bauthor{\bsnm{Liu}, \binits{B.}}, \betal:
+\batitle{Tsinghua bamboo slip scribe verification using siamese networks}.
+\bjtitle{npj Heritage Science}
+\bvolume{14},
+\bfpage{147}
+(\byear{2026})
+\doiurl{10.1038/s40494-026-02416-8}
+\end{barticle}
+\endbibitem
 
 \end{thebibliography}

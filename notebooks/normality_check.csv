@@ -23,10 +23,10 @@ bce,resnet34,iam_to_iam,5.735608874351379e-56,5.1430918521119e-43,False,False
 bce,resnet34,iam_to_rimes,6.3240050895583535e-87,3.462871160492146e-59,False,False
 bce,resnet34,rimes_to_iam,3.631942460293627e-83,1.5757464606585254e-50,False,False
 bce,resnet34,rimes_to_rimes,1.8640889939703447e-38,7.123918063159441e-42,False,False
-contrastive,efficientnet_b0,iam_to_iam,3.200678192577704e-63,6.751826015332014e-27,False,False
-contrastive,efficientnet_b0,iam_to_rimes,8.269441613447578e-60,2.1053329801212475e-47,False,False
-contrastive,efficientnet_b0,rimes_to_iam,2.276015762350246e-68,5.817220232983538e-27,False,False
-contrastive,efficientnet_b0,rimes_to_rimes,8.250576666092064e-68,1.4876750089618182e-28,False,False
+contrastive,efficientnet_b0,iam_to_iam,3.0831613049920603e-62,2.1373098846211926e-28,False,False
+contrastive,efficientnet_b0,iam_to_rimes,1.0507801299112393e-70,2.27985317480293e-58,False,False
+contrastive,efficientnet_b0,rimes_to_iam,6.836173784700913e-70,5.856945048015974e-34,False,False
+contrastive,efficientnet_b0,rimes_to_rimes,2.6298255759418875e-64,1.4923287171964576e-22,False,False
 contrastive,efficientnet_b1,iam_to_iam,3.842982160976985e-63,9.594522814317506e-29,False,False
 contrastive,efficientnet_b1,iam_to_rimes,1.039441428168907e-61,1.39651615477007e-47,False,False
 contrastive,efficientnet_b1,rimes_to_iam,1.3432785075987054e-73,6.21885121908983e-29,False,False

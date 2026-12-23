@@ -4,7 +4,7 @@
 
 | backbone | bce | contrastive | triplet |
 |---|---|---|---|
-| efficientnet_b0 | 0.784 | 0.985 | 0.947 |
+| efficientnet_b0 | 0.784 | 0.983 | 0.947 |
 | efficientnet_b1 | 0.933 | 0.982 | 0.943 |
 | mobilenet_v3_large | 0.810 | 0.980 | 0.921 |
 | mobilenet_v3_small | 0.939 | 0.970 | 0.942 |
@@ -15,7 +15,7 @@
 
 | backbone | bce | contrastive | triplet |
 |---|---|---|---|
-| efficientnet_b0 | 0.803 | 0.797 | 0.847 |
+| efficientnet_b0 | 0.803 | 0.776 | 0.847 |
 | efficientnet_b1 | 0.544 ⚠️ | 0.777 | 0.800 |
 | mobilenet_v3_large | 0.512 ⚠️ | 0.792 | 0.715 |
 | mobilenet_v3_small | 0.505 ⚠️ | 0.785 | 0.786 |
@@ -26,7 +26,7 @@
 
 | backbone | bce | contrastive | triplet |
 |---|---|---|---|
-| efficientnet_b0 | 0.736 | 0.919 | 0.929 |
+| efficientnet_b0 | 0.736 | 0.905 | 0.929 |
 | efficientnet_b1 | 0.640 | 0.925 | 0.867 |
 | mobilenet_v3_large | 0.666 | 0.849 | 0.908 |
 | mobilenet_v3_small | 0.585 | 0.893 | 0.838 |
@@ -37,7 +37,7 @@
 
 | backbone | bce | contrastive | triplet |
 |---|---|---|---|
-| efficientnet_b0 | 0.856 | 0.983 | 0.984 |
+| efficientnet_b0 | 0.856 | 0.984 | 0.984 |
 | efficientnet_b1 | 0.603 | 0.987 | 0.983 |
 | mobilenet_v3_large | 0.936 | 0.983 | 0.979 |
 | mobilenet_v3_small | 0.936 | 0.986 | 0.978 |
